@@ -20,14 +20,14 @@ const DEFAULT_SETTINGS = {
   adminPassword: process.env.ADMIN_PASSWORD || "admin123",
   brandName: "LOCKET GOLD VIP",
   brandSlogan: "Hệ Thống Nâng Cấp Locket Gold & Server DNS Chống Rụng Tự Động",
-  facebookUrl: "https://www.facebook.com/messages/t/nguyendzok",
-  facebookName: "Hỗ Trợ Facebook 24/7",
+  facebookUrl: "https://t.me/park_song_nak",
+  facebookName: "Telegram CSKH 24/7",
   mbbankToken: "2q5YDTrQAmVbm9cWKPaoVgFgn2t4",
   bank: {
     bankId: "MB",
     bankName: "MBBank (Ngân hàng TMCP Quân Đội)",
-    accountNumber: "11223344557766",
-    accountHolder: "HOANG NGOC NGUYEN"
+    accountNumber: "0382864171",
+    accountHolder: "TRUONG PHU TRONG"
   },
   plans: {
     "5m": {

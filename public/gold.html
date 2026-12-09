@@ -51,10 +51,10 @@
           <i class="fa-solid fa-clock-rotate-left"></i>
           <span>Tra Cứu DNS &amp; Lịch Sử</span>
         </button>
-        <a href="https://www.facebook.com/messages/t/nguyendzok" target="_blank" class="btn-nav-chip chip-fb cfg-fb-link"
-          title="Facebook Hỗ Trợ 24/7">
-          <i class="fa-brands fa-facebook-messenger"></i>
-          <span>Facebook CSKH</span>
+        <a href="https://t.me/park_song_nak" target="_blank" rel="noopener noreferrer" class="btn-nav-chip chip-fb cfg-fb-link"
+          title="Telegram Hỗ Trợ 24/7">
+          <i class="fa-brands fa-telegram"></i>
+          <span class="cfg-fb-name">Telegram CSKH</span>
         </a>
       </div>
     </header>
@@ -101,7 +101,7 @@
         1. Chọn Gói Nâng Cấp Phù Hợp
       </h2>
 
-            <!-- Bảng giá động tự động đồng bộ từ Admin -->
+      <!-- Bảng giá động tự động đồng bộ từ Admin -->
       <div class="plans-grid" id="gold-plans-grid">
         <!-- Gói Test 5 Phút (Miễn Phí Test Rụng Gold) -->
         <div class="plan-card" id="plan-card-test5m"
@@ -252,7 +252,7 @@
       <div class="input-group">
         <label class="input-label">Nhập Username Locket của bạn:</label>
         <div class="input-field-wrap">
-          <input type="text" id="username-input" class="username-input" placeholder="Ví dụ: kienviet (không cần @)"
+          <input type="text" id="username-input" class="username-input" placeholder="Ví dụ: truongphutrong (không cần @)"
             autocomplete="off" spellcheck="false">
           <button type="button" class="btn-lookup" onclick="lookupUsername()">
             <i class="fa-solid fa-magnifying-glass"></i> Kiểm Tra
@@ -265,17 +265,17 @@
           <span>Username không hợp lệ (chỉ chữ, số, . _ -)</span>
         </div>
 
-        <!-- Gợi ý lấy username từ link locket.cam/kienviet -->
+        <!-- Gợi ý lấy username từ link locket.cam/truongphutrong -->
         <div class="username-guide-hint">
           <div class="guide-hint-title">
             <i class="fa-solid fa-circle-info"></i>
             <span>Cách lấy Username từ link chia sẻ profile Locket:</span>
           </div>
-          <div class="guide-hint-example" onclick="fillSampleUsername('kienviet')" title="Nhấn để thử mẫu kienviet"
+          <div class="guide-hint-example" onclick="fillSampleUsername('truongphutrong')" title="Nhấn để thử mẫu truongphutrong"
             style="cursor: pointer;">
-            <span class="hint-url-prefix">https://locket.cam/</span><span class="highlight-user">kienviet</span>
+            <span class="hint-url-prefix">https://locket.cam/</span><span class="highlight-user">truongphutrong</span>
             <span class="guide-hint-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            <span>Username là: <b class="highlight-user">kienviet</b></span>
+            <span>Username là: <b class="highlight-user">truongphutrong</b></span>
             <span class="badge-try-sample"><i class="fa-solid fa-wand-magic-sparkles"></i> Thử mẫu</span>
           </div>
           <div class="guide-hint-note">
@@ -288,8 +288,8 @@
         <div class="user-preview-card" id="user-preview" style="display: none;">
           <div class="user-avatar" id="user-avatar">👑</div>
           <div class="user-info-text">
-            <b id="user-name">Nguyen Van A</b>
-            <small id="user-tag">@nguyenvana</small>
+            <b id="user-name">Trương Phú Trọng</b>
+            <small id="user-tag">@truongphutrong</small>
           </div>
           <div style="margin-left: auto;">
             <span
@@ -311,7 +311,7 @@
       </div>
 
       <button type="button" class="btn-primary-action" id="btn-continue-step1" onclick="goToStep(2)">
-        <span>Nâng Cấp/Gia Hạn Gói 120.000đ</span>
+        <span>Nâng Cấp/Gia Hạn Gói 60.000đ</span>
         <i class="fa-solid fa-crown"></i>
       </button>
     </div>
@@ -328,7 +328,7 @@
       <div class="qr-card-wrap">
         <div class="qr-box"
           style="padding: 6px; max-width: 290px; margin: 0 auto 12px; border-radius: 20px; background: #fff;">
-          <img id="vietqr-img" src="https://img.vietqr.io/image/MB-11223344557766-compact2.png?amount=120000&accountName=HOANG%20NGOC%20NGUYEN" alt="Mã MBBank QR HOANG NGOC NGUYEN"
+          <img id="vietqr-img" src="https://img.vietqr.io/image/MB-0382864171-compact2.png?amount=60000&accountName=TRUONG%20PHU%20TRONG" alt="Mã MBBank QR TRUONG PHU TRONG"
             style="width: 100%; height: auto; display: block; border-radius: 16px;">
         </div>
         <div style="font-size:12px; color:#FFA033; font-weight:800;">
@@ -344,17 +344,17 @@
         <div class="bank-info-row">
           <span>Số tài khoản:</span>
           <span>
-            <strong id="cfg-acc-number">11223344557766</strong>
+            <strong id="cfg-acc-number">0382864171</strong>
             <button class="copy-btn-inline" onclick="copyCurrentAccountNumber()">Sao chép</button>
           </span>
         </div>
         <div class="bank-info-row">
           <span>Chủ tài khoản:</span>
-          <span id="cfg-acc-holder">HOANG NGOC NGUYEN</span>
+          <span id="cfg-acc-holder">TRUONG PHU TRONG</span>
         </div>
         <div class="bank-info-row">
           <span>Số tiền:</span>
-          <span style="color:#FF7A00;" id="pay-amount">120.000đ</span>
+          <span style="color:#FF7A00;" id="pay-amount">60.000đ</span>
         </div>
         <div class="bank-info-row">
           <span>Nội dung chuyển:</span>
@@ -400,7 +400,7 @@
             </div>
           </div>
           <div class="step2-tx-right">
-            <span class="step2-tx-amount" id="step2-current-tx-amount">+120.000đ</span>
+            <span class="step2-tx-amount" id="step2-current-tx-amount">+60.000đ</span>
             <span class="step2-tx-badge pending" id="step2-current-tx-badge">
               <i class="fa-solid fa-spinner fa-spin"></i> Đang chờ...
             </span>
@@ -568,16 +568,16 @@
         </div>
       </div>
 
-      <!-- Thắc mắc liên hệ Facebook -->
+      <!-- Thắc mắc liên hệ Telegram -->
       <div
         style="margin: 14px 0 16px; padding: 12px 16px; background: rgba(56, 189, 248, 0.08); border: 1.5px solid rgba(56, 189, 248, 0.35); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 8px; color: #38BDF8; font-weight: 700; font-size: 13.5px;">
-          <i class="fa-brands fa-facebook-messenger" style="font-size:18px;"></i>
-          <span>Hỗ Trợ Kỹ Thuật: <b style="color:#fff; font-size:14px;">Facebook Messenger 24/7</b></span>
+          <i class="fa-brands fa-telegram" style="font-size:18px;"></i>
+          <span>Hỗ Trợ Kỹ Thuật: <b style="color:#fff; font-size:14px;" class="cfg-fb-name">Telegram CSKH 24/7</b></span>
         </div>
-        <a href="https://www.facebook.com/messages/t/nguyendzok" target="_blank" class="copy-btn-inline cfg-fb-link"
+        <a href="https://t.me/park_song_nak" target="_blank" rel="noopener noreferrer" class="copy-btn-inline cfg-fb-link"
           style="background:linear-gradient(135deg, #0284C7, #0369A1); color:#fff; padding:7px 16px; text-decoration:none; border-radius:8px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
-          <i class="fa-brands fa-facebook"></i> Chat Facebook Hỗ Trợ
+          <i class="fa-brands fa-telegram"></i> Chat Telegram Hỗ Trợ
         </a>
       </div>
 
@@ -646,7 +646,7 @@
             <label style="display:block; color:#CBD5E1; font-size:12px; font-weight:700; margin-bottom:4px;">
               Username Locket:
             </label>
-            <input type="text" id="lookup-username-input" class="username-input" placeholder="Ví dụ: nguyenvana"
+            <input type="text" id="lookup-username-input" class="username-input" placeholder="Ví dụ: truongphutrong"
               style="width:100%;" required>
           </div>
 
@@ -781,20 +781,20 @@
             </div>
 
             <div style="display:flex; flex-direction:column; gap:8px;">
-              <!-- Gói Test 1 Ngày -->
-              <button type="button" onclick="executeRenewPlan('TEST')"
+              <!-- Gói 1 Ngày -->
+              <button type="button" onclick="executeRenewPlan('1d')"
                 style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(168,85,247,0.12); border:1.5px solid rgba(168,85,247,0.4); color:#fff; cursor:pointer; text-align:left; transition:all 0.2s;"
                 onmouseover="this.style.borderColor='#A855F7'; this.style.background='rgba(168,85,247,0.2)';"
                 onmouseout="this.style.borderColor='rgba(168,85,247,0.4)'; this.style.background='rgba(168,85,247,0.12)';">
                 <div style="display:flex; align-items:center; gap:10px;">
                   <span style="font-size:20px;">⚡</span>
                   <div>
-                    <div style="font-size:13px; font-weight:800; color:#C084FC;">Gói Test (1 Ngày)</div>
+                    <div style="font-size:13px; font-weight:800; color:#C084FC;">Gói 1 Ngày (Dùng thử)</div>
                     <div style="font-size:11px; color:#94A3B8;">Kích hoạt trải nghiệm 24h</div>
                   </div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-size:14px; font-weight:800; color:#10B981;">5.000đ</div>
+                  <div style="font-size:14px; font-weight:800; color:#10B981;">2.500đ</div>
                   <span style="font-size:10px; color:#A855F7; font-weight:700;">Gia hạn &rarr;</span>
                 </div>
               </button>
@@ -812,7 +812,7 @@
                   </div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-size:14px; font-weight:800; color:#10B981;">50.000đ</div>
+                  <div style="font-size:14px; font-weight:800; color:#10B981;">25.000đ</div>
                   <span style="font-size:10px; color:#10B981; font-weight:700;">Gia hạn &rarr;</span>
                 </div>
               </button>
@@ -830,7 +830,7 @@
                   </div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-size:14px; font-weight:800; color:#10B981;">85.000đ</div>
+                  <div style="font-size:14px; font-weight:800; color:#10B981;">42.500đ</div>
                   <span style="font-size:10px; color:#38BDF8; font-weight:700;">Gia hạn &rarr;</span>
                 </div>
               </button>
@@ -848,7 +848,7 @@
                   </div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-size:14px; font-weight:800; color:#10B981;">120.000đ</div>
+                  <div style="font-size:14px; font-weight:800; color:#10B981;">60.000đ</div>
                   <span style="font-size:10px; color:#FFA033; font-weight:700;">Gia hạn &rarr;</span>
                 </div>
               </button>

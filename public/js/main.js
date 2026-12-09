@@ -2791,9 +2791,9 @@ function syncContactConfig() {
     el.innerText = TO_CAM_CONFIG.TELEGRAM_USERNAME;
   });
 
-  // Facebook
+  // Hỗ trợ
   document.querySelectorAll('.cfg-fb-link').forEach(el => {
-    el.href = (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.FACEBOOK_URL) ? TO_CAM_CONFIG.FACEBOOK_URL : 'https://www.facebook.com/messages/t/nguyendzok';
+    el.href = (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.FACEBOOK_URL) ? TO_CAM_CONFIG.FACEBOOK_URL : 'https://t.me/park_song_nak';
     el.onclick = function() {
       if (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.FACEBOOK_URL) {
         this.href = TO_CAM_CONFIG.FACEBOOK_URL;
@@ -2986,4 +2986,3 @@ function goToCurrentSelectedPlan(e) {
   }
   window.location.href = `gold.html?plan=${encodeURIComponent(chosen)}`;
 }
-

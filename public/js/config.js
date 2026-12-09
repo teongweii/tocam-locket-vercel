@@ -1,33 +1,29 @@
 /**
  * ============================================================
- * 👑 CẤU HÌNH HỆ THỐNG LOCKET GOLD VIP & DNS CHỐNG RỤNG
+ * CẤU HÌNH HỆ THỐNG LOCKET GOLD VIP & DNS CHỐNG RỤNG
  * Tự động đồng bộ thời gian thực từ Admin Panel & Máy Chủ
  * ============================================================
  */
 
 const TO_CAM_CONFIG = {
-  // --- THÔNG TIN THƯƠNG HIỆU ---
   BRAND_NAME: "LOCKET GOLD VIP",
   BRAND_SLOGAN: "Cổng Nâng Cấp Locket Gold & DNS VIP Chống Rụng Tự Động",
   WEBSITE_URL: window.location.origin,
+  FAILOVER_ENDPOINT: "https://locket-phutrong07-failover.phutrong10112007.workers.dev/",
 
-  // --- THÔNG TIN THANH TOÁN (MBBANK - TRUONG PHU TRONG) ---
   BANK_ID: "MB",
   BANK_NAME: "MBBank (Ngân hàng TMCP Quân Đội)",
   ACCOUNT_NUMBER: "0382864171",
   ACCOUNT_NUMBER_DISPLAY: "0382 864 171",
   ACCOUNT_HOLDER: "TRUONG PHU TRONG",
-  QR_IMAGE_PATH: "", // Dùng VietQR động tự tạo theo chuẩn Napas247
+  QR_IMAGE_PATH: "",
 
-  // --- THÔNG TIN LIÊN HỆ & CSKH (TELEGRAM HỖ TRỢ 24/7) ---
   FACEBOOK_URL: "https://t.me/park_song_nak",
   FACEBOOK_NAME: "Telegram CSKH 24/7",
 
-  // --- THÔNG TIN DOH PROFILE (CÀI ĐẶT DNS BƯỚC 3) ---
   DOH_SERVER_URL: `${window.location.origin}/api/dns-query`,
   MOBILECONFIG_DOWNLOAD_URL: `${window.location.origin}/api/profile/download`,
 
-  // --- THÔNG TIN GÓI DỊCH VỤ (ĐÃ GIẢM 50%) ---
   PLANS: {
     "5m": {
       id: "5m",
@@ -82,9 +78,6 @@ const TO_CAM_CONFIG = {
   }
 };
 
-/**
- * Cập nhật toàn bộ link Hỗ trợ, Ngân hàng và giao diện DOM tức thì
- */
 function applyGlobalSettings(settings) {
   if (!settings) return;
 
@@ -123,16 +116,12 @@ function applyGlobalSettings(settings) {
   }
 }
 
-/**
- * Render động toàn bộ thẻ gói trên trang chủ (index.html) và trang nạp (gold.html)
- */
 function renderDynamicPlans(plans) {
   if (!plans) return;
 
   const planKeys = Object.keys(plans);
   if (planKeys.length === 0) return;
 
-  // 1. Render trên trang chủ index.html
   const indexGrid = document.getElementById('index-plans-grid');
   if (indexGrid) {
     const displayKeys = planKeys.filter(k => k !== '5m');
@@ -174,7 +163,6 @@ function renderDynamicPlans(plans) {
     }).join('');
   }
 
-  // 2. Render trên trang nâng cấp gold.html
   const goldGrid = document.getElementById('gold-plans-grid');
   if (goldGrid && typeof window.selectPlan === 'function') {
     let currentSelectedKey = 'lifetime';
@@ -216,7 +204,6 @@ function renderDynamicPlans(plans) {
   }
 }
 
-// 1. Áp dụng ngay cài đặt từ cache localStorage (Zero delay)
 try {
   const cachedStr = localStorage.getItem('locket_vip_settings');
   if (cachedStr) {
@@ -225,7 +212,6 @@ try {
   }
 } catch (e) { }
 
-// 2. Fetch cài đặt mới nhất từ API và cập nhật DOM
 async function syncSettingsFromServer() {
   try {
     const res = await fetch('/api/settings');
@@ -239,13 +225,11 @@ async function syncSettingsFromServer() {
   } catch (e) { }
 }
 
-// Đồng bộ ngay và đồng bộ lại khi DOM sẵn sàng
 syncSettingsFromServer();
 document.addEventListener('DOMContentLoaded', () => {
   syncSettingsFromServer();
 });
 
-// Đưa config vào window để sử dụng toàn cầu
 if (typeof window !== 'undefined') {
   window.TO_CAM_CONFIG = TO_CAM_CONFIG;
   window.applyGlobalSettings = applyGlobalSettings;

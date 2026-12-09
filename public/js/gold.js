@@ -1,22 +1,18 @@
 let currentStep = 1;
 let selectedPlan = {
   name: 'Gói Vĩnh Viễn',
-  price: 120000,
-  formattedPrice: '120.000đ',
+  price: 60000,
+  formattedPrice: '60.000đ',
   code: 'LIFETIME'
 };
 let currentUsername = '';
-let currentUID = null; // UID Locket thật sau khi mua gói thành công
-let isAccountGoldActive = false; // Đánh dấu tài khoản đã kích hoạt Gold trên Cụ Cam chưa
-let isPaymentVerified = false; // Bắt buộc phải xác nhận thanh toán thành công mới sang bước 3
-let paymentSessionStartTime = Date.now(); // Timestamp phiên thanh toán hiện tại, chống bypass thanh toán
-let currentAvatarUrl = null; // Ảnh đại diện thật từ Locket CDN khi tra cứu username
-let isUsernameVerified = null; // null: chưa kiểm tra, true: hợp lệ trên Locket, false: không tồn tại
+let currentUID = null;
+let isAccountGoldActive = false;
+let isPaymentVerified = false;
+let paymentSessionStartTime = Date.now();
+let currentAvatarUrl = null;
+let isUsernameVerified = null;
 
-// ============================================
-// CẤU HÌNH BACKEND URL
-// Tự động nhận diện localhost:3000 hoặc Railway production
-// ============================================
 const BACKEND_URL = (function () {
   if (typeof window !== 'undefined') {
     if (window.location.origin && !window.location.origin.startsWith('file:')) {
@@ -33,7 +29,6 @@ const BACKEND_URL = (function () {
   return '';
 })();
 
-// BẢNG ẢNH ĐẠI DIỆN LOCKET THẬT TỪ HỆ THỐNG
 const KNOWN_AVATARS = {
   'ney_ihnn': 'https://cdn2.locketcamera.com/v0/b/locket-img/o/users%2FTmSHu7R3CnYENbOk4roifJlWdD12%2Fpublic%2Fprofile_pic.webp?alt=media&token=19a21efb-5e7c-4c62-9a51-c8a24d1f25cd',
   'kienviet': 'https://cdn2.locketcamera.com/v0/b/locket-img/o/users%2Ft9iNECEtx2dJE9n36VvYb9xoMxy2%2Fpublic%2Fprofile_pic.webp?alt=media&token=dd907711-a017-4c82-8069-21154ec58e21',
@@ -54,7 +49,6 @@ const KNOWN_AVATARS = {
   'nguyendinhtuan00': 'https://cdn2.locketcamera.com/v0/b/locket-img/o/users%2F2kIObn7acAfhBLuovv4xeg5EChE3%2Fpublic%2Fprofile_pic.webp?alt=media&token=57ad3ef0-3423-42a7-8fd6-9ff6ed1ff3a3'
 };
 
-// Tạo Avatar chữ SVG dự phòng siêu nhẹ không phụ thuộc bất kỳ API bên ngoài nào
 function getSvgAvatar(name, bgColor = '#FFA033') {
   const initial = (name ? String(name).replace('@', '').charAt(0) : 'U').toUpperCase();
   const hex = bgColor || '#FFA033';
@@ -62,10 +56,8 @@ function getSvgAvatar(name, bgColor = '#FFA033') {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-// Khởi tạo theo config
 function initFromConfig() {
   if (typeof TO_CAM_CONFIG !== 'undefined') {
-    // Hiển thị thông tin ngân hàng ở bước 2
     const bankNameEl = document.getElementById('cfg-bank-name');
     const accNumEl = document.getElementById('cfg-acc-number');
     const accHolderEl = document.getElementById('cfg-acc-holder');
@@ -93,7 +85,6 @@ function selectDnsMode(mode) {
     if (el) el.classList.add('active');
   }
 
-  // Update banner if in step 3
   const bannerTitle = document.getElementById('dns-banner-title');
   const bannerTag = document.getElementById('dns-banner-tag');
   if (bannerTitle && bannerTag) {
@@ -133,7 +124,6 @@ function selectPlan(element, name, price, formattedPrice, code) {
     localStorage.setItem('tocam_selected_plan', planStorageKey);
   } catch (e) { }
 
-  // Cập nhật text nút bấm ở Bước 1
   const btn1 = document.getElementById('btn-continue-step1');
   if (btn1) {
     if (code === '5m' || code === 'TEST5M') {
@@ -149,7 +139,6 @@ function selectPlan(element, name, price, formattedPrice, code) {
     }
   }
 
-  // Cập nhật param trên URL mà không reload trang
   try {
     const url = new URL(window.location.href);
     url.searchParams.set('plan', planStorageKey);
@@ -158,13 +147,11 @@ function selectPlan(element, name, price, formattedPrice, code) {
 
   updatePaymentInfo();
 
-  // Phản hồi rung nhẹ xúc giác trên điện thoại
   if (navigator.vibrate) {
     try { navigator.vibrate(25); } catch (e) { }
   }
 }
 
-// Ánh xạ bí danh ngân hàng (khi ngân hàng tự động bỏ ký tự hoặc dán link)
 const KNOWN_CANONICAL_ALIASES = {
   'neyihnn': 'ney_ihnn',
   'hnagnoudl': 'hna.gnoud_l',
@@ -175,7 +162,6 @@ const KNOWN_CANONICAL_ALIASES = {
   'locketcamkienviet': 'kienviet'
 };
 
-// Chuẩn hóa locket username (hỗ trợ cả dán link profile https://locket.cam/username hoặc alias ngân hàng httpslocketcam...)
 function cleanLocketUsername(str) {
   if (!str) return '';
   let u = String(str).toLowerCase().trim();
@@ -184,13 +170,11 @@ function cleanLocketUsername(str) {
   } else if (u.includes('locketcam')) {
     u = u.replace(/.*locketcam/, '');
   }
-  // Loại bỏ hậu tố do ngân hàng (Vietcombank Napas) tự động nối thêm vào: .CT, .IBFT...
   u = u.replace(/[\._\s-]*(ct|ibft|chuyentien).*$/i, '');
   u = u.replace(/^@+/, '').trim();
   return KNOWN_CANONICAL_ALIASES[u] || u;
 }
 
-// Kiểm tra username hợp lệ: chỉ chữ (a-z, A-Z), số (0-9), dấu chấm (.), gạch dưới (_), gạch ngang (-)
 function isValidLocketUsername(str) {
   if (!str || typeof str !== 'string') return false;
   const clean = cleanLocketUsername(str);
@@ -256,11 +240,9 @@ function lookupUsername(onComplete) {
     return;
   }
 
-  // Chuẩn hóa ô nhập
   input.value = rawUsername;
   currentUsername = rawUsername;
 
-  // Hiển thị trạng thái đang tra cứu
   if (preview) {
     preview.className = 'user-preview-card loading';
     preview.style.display = 'flex';
@@ -282,7 +264,6 @@ function lookupUsername(onComplete) {
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang kiểm tra...';
   }
 
-  // Gọi backend proxy → Locket API Cụ Cam để xác minh chính xác tài khoản thật
   fetch(`${BACKEND_URL}/api/locket/uid/check?username=${encodeURIComponent(rawUsername)}`)
     .then(async (res) => {
       const json = await res.json().catch(() => ({}));
@@ -291,7 +272,6 @@ function lookupUsername(onComplete) {
         btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Kiểm Tra';
       }
 
-      // TRƯỜNG HỢP 1: TÀI KHOẢN TỒN TẠI TRÊN LOCKET (Có UID thật hoặc status 200)
       if (res.ok && json.ok && json.data && (json.data.uid || json.data.found === true)) {
         const d = json.data;
         isUsernameVerified = true;
@@ -338,7 +318,6 @@ function lookupUsername(onComplete) {
         updatePaymentInfo();
         if (typeof onComplete === 'function') onComplete(true);
       } else {
-        // TRƯỜNG HỢP 2: BÊN CỤ CAM BÁO USERNAME KHÔNG TỒN TẠI TRÊN LOCKET (404 hoặc ok: false)
         isUsernameVerified = false;
         currentUID = null;
 
@@ -374,7 +353,6 @@ function lookupUsername(onComplete) {
       }
       console.warn('[LOOKUP] Lỗi kết nối kiểm tra:', err.message);
 
-      // Nếu có sẵn trong KNOWN_AVATARS thì vẫn công nhận
       if (KNOWN_AVATARS[rawUsername]) {
         isUsernameVerified = true;
         currentUID = currentUID || 'cached_uid';
@@ -429,7 +407,6 @@ function goToStep(step) {
       return;
     }
 
-    // Nếu người dùng chưa từng lookup, thử lookup nhanh nhưng không chặn cứng (timeout 2s fallback)
     if (isUsernameVerified !== true && isUsernameVerified !== false) {
       const btn = document.getElementById('btn-continue-step1');
       const originalBtnText = btn ? btn.innerHTML : '';
@@ -447,7 +424,7 @@ function goToStep(step) {
         }
       }, 2000);
 
-      lookupUsername((valid) => {
+      lookupUsername(() => {
         if (answered) return;
         answered = true;
         clearTimeout(timer);
@@ -466,18 +443,15 @@ function goToStep(step) {
     isPaymentTransitioning = false;
   }
 
-  // Dừng polling nếu rời khỏi bước 2
   if (step !== 2) {
     stopPaymentPolling();
   }
 
-  // CHUYỂN BƯỚC GIAO DIỆN NGAY LẬP TỨC (Đảm bảo step 2 hoặc step 3 luôn hiển thị)
   currentStep = step;
   document.querySelectorAll('.wizard-step').forEach(s => s.style.display = 'none');
   const targetStep = document.getElementById(`step-${step}`);
   if (targetStep) targetStep.style.display = 'block';
 
-  // Cập nhật thanh Stepper
   for (let i = 1; i <= 3; i++) {
     const stepEl = document.getElementById(`stepper-${i}`);
     if (stepEl) {
@@ -492,15 +466,12 @@ function goToStep(step) {
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  // XỬ LÝ NỘI DUNG BƯỚC 2
   if (step === 2) {
     updatePaymentInfo();
     loadRecentTransactions();
     startPaymentTimer();
 
-    // NẾU LÀ GÓI 0Đ (MIỄN PHÍ/TEST 5 PHÚT): TỰ ĐỘNG CHUYỂN SANG BƯỚC 3 SAU ĐÚNG 2 GIÂY!
     if (selectedPlan && (Number(selectedPlan.price) === 0 || selectedPlan.code === '5m')) {
-      console.log('[FREE PLAN 0D] Đã sang Bước 2 gói 0đ. Sẽ tự động chuyển sang trang kích hoạt sau đúng 2 giây...');
       const currentTxBadge = document.getElementById('step2-current-tx-badge');
       if (currentTxBadge) {
         currentTxBadge.className = 'step2-tx-badge success';
@@ -518,11 +489,10 @@ function goToStep(step) {
         }
       }, 2000);
     } else {
-      startPaymentPolling(); // Bắt đầu polling tự động 5s cho các gói có phí
+      startPaymentPolling();
     }
   }
 
-  // XỬ LÝ NỘI DUNG BƯỚC 3
   if (step === 3) {
     const terminal = document.getElementById('terminal-content');
     if (terminal) {
@@ -553,9 +523,6 @@ function goToStep(step) {
   }
 }
 
-// ============================================
-// KIỂM TRA USERNAME TRƯỚC KHI SANG BƯỚC 3
-// ============================================
 async function proceedToStep3() {
   const input = document.getElementById('username-input');
   const usernameRaw = (input ? input.value.trim().replace('@', '') : '') || currentUsername;
@@ -566,10 +533,8 @@ async function proceedToStep3() {
     return;
   }
 
-  // Đảm bảo currentUsername đã set
   currentUsername = usernameRaw;
 
-  // Nếu chưa tra username thì tự động tra trước khi sang bước 3
   if (!currentUID) {
     const btn = document.querySelector('#step-1 .btn-primary-action');
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Đang kiểm tra tài khoản...</span>'; }
@@ -577,16 +542,14 @@ async function proceedToStep3() {
       const res = await fetch(`${BACKEND_URL}/api/locket/uid/check?username=${encodeURIComponent(usernameRaw)}`);
       const json = await res.json();
       if (json.ok && json.data) {
-        // { ok: true, data: { uid: "xxx", active: false, ... } }
         const d = json.data;
         if (d.uid) {
           currentUID = d.uid;
           isAccountGoldActive = (d.active === true || d.status === 'ACTIVE');
-          console.log('[STEP3] UID tìm thấy:', currentUID, '| active:', d.active, '| status:', d.status);
         }
       }
     } catch (e) {
-      console.warn('[STEP3] Không tra được UID, tiếp tục không có UID:', e.message);
+      console.warn('[STEP3] Không tra được UID:', e.message);
     }
     if (btn) { btn.disabled = false; btn.innerHTML = '<span>Tiếp Tục &gt; Cài Đặt DNS</span><i class="fa-solid fa-arrow-right"></i>'; }
   }
@@ -594,9 +557,6 @@ async function proceedToStep3() {
   goToStep(3);
 }
 
-// Chuẩn hoá nội dung chuyển khoản an toàn: chỉ gồm chữ cái và số (loại bỏ dấu chấm, gạch)
-// Giúp 100% app ngân hàng (Vietcombank, MB, Techcombank, BIDV, Agribank, VPBank...) KHÔNG bao giờ báo lỗi ký tự đặc biệt
-// Hệ thống đã lưu trữ username gốc từ Bước 1 nên khi nhận tiền sẽ tự động kích hoạt đúng nick có dấu _, . bên Cụ Cam!
 function getSafePaymentMemo(u) {
   const raw = cleanLocketUsername(u) || 'VIP';
   const clean = raw.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
@@ -612,14 +572,13 @@ function updatePaymentInfo() {
   const accNoEl = document.getElementById('cfg-acc-number');
   const accHolderEl = document.getElementById('cfg-acc-holder');
   if (bankNameEl && typeof TO_CAM_CONFIG !== 'undefined') bankNameEl.innerText = TO_CAM_CONFIG.BANK_NAME || 'MBBank (Ngân hàng Quân Đội)';
-  if (accNoEl && typeof TO_CAM_CONFIG !== 'undefined') accNoEl.innerText = TO_CAM_CONFIG.ACCOUNT_NUMBER || '11223344557766';
-  if (accHolderEl && typeof TO_CAM_CONFIG !== 'undefined') accHolderEl.innerText = TO_CAM_CONFIG.ACCOUNT_HOLDER || 'HOANG NGOC NGUYEN';
+  if (accNoEl && typeof TO_CAM_CONFIG !== 'undefined') accNoEl.innerText = TO_CAM_CONFIG.ACCOUNT_NUMBER || '0382864171';
+  if (accHolderEl && typeof TO_CAM_CONFIG !== 'undefined') accHolderEl.innerText = TO_CAM_CONFIG.ACCOUNT_HOLDER || 'TRUONG PHU TRONG';
 
   const memo = getSafePaymentMemo(currentUsername);
   if (amountEl) amountEl.innerText = selectedPlan.formattedPrice;
   if (memoEl) memoEl.innerText = memo;
 
-  // Cập nhật thông tin hàng giao dịch đang chờ ở bước 2
   const currentTxUser = document.getElementById('step2-current-tx-user');
   const currentTxMemo = document.getElementById('step2-current-tx-memo');
   const currentTxAmount = document.getElementById('step2-current-tx-amount');
@@ -652,16 +611,15 @@ function updatePaymentInfo() {
     }
   }
 
-  // Sử dụng VietQR động tạo mã QR Napas247 tự động kèm sẵn số tiền & nội dung chuyển khoản
   if (qrImg) {
     if (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.QR_IMAGE_PATH) {
       qrImg.src = TO_CAM_CONFIG.QR_IMAGE_PATH;
     } else {
       const bankId = (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.BANK_ID) ? TO_CAM_CONFIG.BANK_ID : 'MB';
-      const accNo = (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.ACCOUNT_NUMBER) ? TO_CAM_CONFIG.ACCOUNT_NUMBER : '11223344557766';
+      const accNo = (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.ACCOUNT_NUMBER) ? TO_CAM_CONFIG.ACCOUNT_NUMBER : '0382864171';
       const template = 'compact2';
       const amount = selectedPlan.price;
-      const accHolder = (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.ACCOUNT_HOLDER) ? TO_CAM_CONFIG.ACCOUNT_HOLDER : 'HOANG NGOC NGUYEN';
+      const accHolder = (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.ACCOUNT_HOLDER) ? TO_CAM_CONFIG.ACCOUNT_HOLDER : 'TRUONG PHU TRONG';
       qrImg.src = `https://img.vietqr.io/image/${bankId}-${accNo}-${template}.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(accHolder)}`;
     }
   }
@@ -689,7 +647,7 @@ function copyCurrentMemo() {
 }
 
 function copyCurrentAccountNumber() {
-  const accNo = (typeof TO_CAM_CONFIG !== 'undefined') ? TO_CAM_CONFIG.ACCOUNT_NUMBER : '2027022007';
+  const accNo = (typeof TO_CAM_CONFIG !== 'undefined') ? TO_CAM_CONFIG.ACCOUNT_NUMBER : '0382864171';
   copyText(accNo, `Đã chép số tài khoản: ${accNo}`);
 }
 
@@ -697,23 +655,18 @@ let timerInterval;
 let paymentPollInterval;
 let isPaymentTransitioning = false;
 
-// Đổi trạng thái hàng giao dịch ở bước 2 thành "Thành công" và tự động chuyển sang bước 3
 function markPaymentSuccessAndProceed(data) {
   if (isPaymentTransitioning) return;
   isPaymentTransitioning = true;
-  isPaymentVerified = true; // Đánh dấu thanh toán thành công tuyệt đối!
-
-  console.log('[PAYMENT] ✅ Chuyển trạng thái giao dịch sang THÀNH CÔNG và sang Bước 3!');
+  isPaymentVerified = true;
 
   if (data && data.uid) {
     currentUID = data.uid;
-    console.log('[PAYMENT] UID Locket:', currentUID);
   }
 
   stopPaymentPolling();
   if (timerInterval) clearInterval(timerInterval);
 
-  // 1. Cập nhật khối đơn hàng đang chờ thành 'Đã nhận tiền thành công'
   const pendingWrap = document.getElementById('step2-pending-card-wrap');
   const pendingPulse = document.getElementById('step2-pending-pulse');
   const pendingTitle = document.getElementById('step2-pending-title');
@@ -754,21 +707,19 @@ function markPaymentSuccessAndProceed(data) {
     currentTxSub.innerHTML = '<span style="color:#10B981; font-weight:700;"><i class="fa-solid fa-circle-check"></i> Đã nhận tiền thành công! Đang chuyển bước 3...</span>';
   }
 
-  // 2. LƯU LỊCH SỬ GIAO DỊCH THÀNH CÔNG VÀO HỆ THỐNG & ĐẨY VÀO TRANG ĐẦU
   const rawU = (currentUsername || 'VIP').toLowerCase().replace('@', '');
   const planCode = selectedPlan ? selectedPlan.code : 'LIFETIME';
   const txId = (data && data.txId) || `tx_${Date.now()}`;
   const completedItem = {
     username: rawU,
     plan: planCode,
-    amount: selectedPlan ? selectedPlan.price : 99000,
+    amount: selectedPlan ? selectedPlan.price : 60000,
     time: new Date().toISOString(),
     txId: txId,
     status: 'success',
     avatarUrl: currentAvatarUrl || (KNOWN_AVATARS[rawU] || null)
   };
 
-  // Thêm vào danh sách bộ nhớ và lưu vào localStorage ngay lập tức
   allRecentTransactions = allRecentTransactions.filter(x => x && x.txId !== txId);
   allRecentTransactions.unshift(completedItem);
 
@@ -780,12 +731,9 @@ function markPaymentSuccessAndProceed(data) {
     localStorage.setItem('tocam_recent_transactions', JSON.stringify(saved));
   } catch (e) { }
 
-  // Đưa về trang 1 để người mua mới lập tức xuất hiện ở đầu bảng,
-  // nếu hàng đầy thì các hàng cũ hơn sẽ tự động đẩy sang các trang sau!
   currentTxPage = 1;
   renderRecentTxPage();
 
-  // Đồng bộ lên backend để lưu vào file transactions.json
   const syncToBackend = async () => {
     try {
       await fetch(`${BACKEND_URL}/api/record-transaction`, {
@@ -807,7 +755,6 @@ function markPaymentSuccessAndProceed(data) {
   };
   syncToBackend();
 
-  // 3. Chờ 1.2s để người dùng nhìn thấy rõ chữ "Thành công" rồi hiện animation và chuyển bước 3
   setTimeout(() => {
     showPaymentSuccessAnimation(() => {
       goToStep(3);
@@ -816,10 +763,6 @@ function markPaymentSuccessAndProceed(data) {
   }, 1200);
 }
 
-// ============================================
-// POLLING KIỂM TRA THANH TOÁN TỰ ĐỘNG
-// Tự động quét ngân hàng mỗi đúng 5 giây khi đang ở bước 2
-// ============================================
 async function queryPaymentStatusOnce() {
   if (!currentUsername || isPaymentTransitioning || isPaymentVerified) return;
   try {
@@ -829,10 +772,7 @@ async function queryPaymentStatusOnce() {
     const data = await res.json();
 
     if (data.paid) {
-      console.log('[POLLING 5S] ✅ Đã phát hiện thanh toán thành công! Locket status:', data.locketStatus);
       markPaymentSuccessAndProceed(data);
-    } else if (data.consumed) {
-      console.log('[POLLING 5S] Giao dịch trước đã hoàn tất kích hoạt. Chờ chuyển khoản mới để gia hạn...');
     }
   } catch (e) {
     console.warn('[POLLING 5S] Lỗi kết nối máy chủ quét bank:', e.message);
@@ -843,15 +783,10 @@ function startPaymentPolling() {
   stopPaymentPolling();
   if (!currentUsername) return;
 
-  console.log('[POLLING 5S] Bắt đầu tự động quét bank mỗi đúng 5 giây cho @' + currentUsername + ' (since: ' + paymentSessionStartTime + ')');
-
-  // 1. Quét ngay lập tức lần đầu (0s) không phải chờ
   queryPaymentStatusOnce();
 
-  // 2. Thiết lập chu kỳ tự động quét định kỳ mỗi đúng 5 giây (5000ms)
   paymentPollInterval = setInterval(async () => {
     await queryPaymentStatusOnce();
-    // Đồng thời cập nhật bảng giao dịch gần đây mỗi 5s
     if (typeof loadRecentTransactions === 'function') {
       loadRecentTransactions();
     }
@@ -865,9 +800,7 @@ function stopPaymentPolling() {
   }
 }
 
-// Người dùng chủ động bấm "Tôi Đã Chuyển Khoản — Nâng Cấp Ngay" ở Bước 2
 async function confirmPaymentAndProceed() {
-  // Nếu là gói 0đ: Cho qua ngay lập tức sang bước 3
   if (selectedPlan && (Number(selectedPlan.price) === 0 || selectedPlan.code === '5m')) {
     isPaymentVerified = true;
     markPaymentSuccessAndProceed({ paid: true, free: true, locketStatus: 'ACTIVE', plan: selectedPlan.code || '5m' });
@@ -899,7 +832,6 @@ async function confirmPaymentAndProceed() {
     console.warn('[CONFIRM_PAY] Lỗi polling:', e.message);
   }
 
-  // BẢO MẬT: Bắt buộc thanh toán thật thành công mới sang bước 3, KHÔNG cho phép bỏ qua!
   if (btn) {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-bolt"></i> <span>Tôi Đã Chuyển Khoản — Nâng Cấp Ngay</span>';
@@ -912,12 +844,10 @@ async function confirmPaymentAndProceed() {
     `Nếu bạn vừa chuyển khoản, vui lòng đợi 10 - 30 giây để ngân hàng đồng bộ dữ liệu. Hệ thống sẽ tự động chuyển sang bước 3 ngay khi nhận được tiền!`);
 }
 
-// Animation chúc mừng khi thanh toán thành công
 function showPaymentSuccessAnimation(callback) {
   const step2 = document.getElementById('step-2');
   if (!step2) { callback(); return; }
 
-  // Tạo overlay "Đã thanh toán!"
   const overlay = document.createElement('div');
   overlay.innerHTML = `
     <div style="
@@ -952,21 +882,20 @@ function showPaymentSuccessAnimation(callback) {
   `;
   document.body.appendChild(overlay);
 
-  // Animate thanh tiến trình
   setTimeout(() => {
     const bar = document.getElementById('success-bar');
     if (bar) bar.style.width = '100%';
   }, 50);
 
-  // Chuyển sang bước 3 sau 2 giây
   setTimeout(() => {
     overlay.remove();
     callback();
   }, 2000);
 }
+
 function startPaymentTimer() {
   clearInterval(timerInterval);
-  let timeLeft = 600; // 10 phút đếm ngược
+  let timeLeft = 600;
   const timerEl = document.getElementById('timer-count');
 
   timerInterval = setInterval(() => {
@@ -984,10 +913,8 @@ function startPaymentTimer() {
   }, 1000);
 }
 
-// Hàm delay hỗ trợ streaming log
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-// Cập nhật thanh tiến trình Terminal Loading Bar giống Local
 function updateTerminalProgress(percent, descText) {
   const bar = document.getElementById('terminal-loading-bar');
   const fill = document.getElementById('terminal-progress-fill');
@@ -1000,7 +927,6 @@ function updateTerminalProgress(percent, descText) {
   }
 }
 
-// Thêm log dòng vào terminal theo phong cách SYSTEM EXP_V2.5
 function termLog(terminal, text, type = 'info') {
   if (!terminal) return;
   const entry = document.createElement('div');
@@ -1043,7 +969,6 @@ async function checkActivation() {
 
   const todayStr = new Date().toISOString().split('T')[0];
 
-  // Chuỗi log tiêm bản quyền chuẩn Hacker / macOS y hệt Local SYSTEM EXP_V2.5
   termLog(terminal, 'Loading Exploit Payloads (RevenueCat)...');
   updateTerminalProgress(20, 'Loading Exploit Payloads...');
   await sleep(300);
@@ -1056,7 +981,6 @@ async function checkActivation() {
   updateTerminalProgress(50, 'Sending Receipt to RevenueCat API...');
   await sleep(400);
 
-  // 1. Kiểm tra UID thực tế nếu chưa có
   let uid = currentUID;
   try {
     const checkRes = await fetch(`${BACKEND_URL}/api/locket/uid/check?username=${encodeURIComponent(username)}`);
@@ -1069,7 +993,6 @@ async function checkActivation() {
     console.warn('[ACTIVATION] Lỗi kiểm tra UID:', err.message);
   }
 
-  // 2. KÍCH HOẠT / GIA HẠN THÊM DỊCH VỤ:
   let activateJson = null;
   try {
     const activateRes = await fetch(`${BACKEND_URL}/api/activate`, {
@@ -1123,12 +1046,10 @@ async function checkActivation() {
       currentUID = uid;
     }
 
-    // In logs từ serverless engine nếu có
     if (Array.isArray(activateJson.logs)) {
       activateJson.logs.forEach(msg => termLog(terminal, msg, 'info'));
     }
 
-    // Xử lý thông tin DNS Android
     if (activateJson.dns && activateJson.dns.androidDot) {
       const dotEl = document.getElementById('android-dot-host');
       if (dotEl) dotEl.innerText = activateJson.dns.androidDot;
@@ -1136,7 +1057,6 @@ async function checkActivation() {
       if (androidBox) androidBox.style.display = 'block';
     }
 
-    // Xử lý hạn dùng & đếm ngược
     const user = activateJson.user;
     if (user && user.expiresAt && user.expiresAt !== 'LIFETIME') {
       const expBox = document.getElementById('expiration-monitor-box');
@@ -1147,7 +1067,6 @@ async function checkActivation() {
     }
   }
 
-  // 3. Tải profile .mobileconfig ngầm
   try {
     const bodyData = uid ? { uid } : { username };
     const profileRes = await fetch(`${BACKEND_URL}/api/locket/profile/download`, {
@@ -1167,7 +1086,6 @@ async function checkActivation() {
       termLog(terminal, `[SUCCESS] Profile Ready for @${username}!`, 'success');
       termLog(terminal, '⬇️ Cấu hình DNS .mobileconfig đã được tạo thành công!', 'gold');
 
-      // Tạo nút TẢI FILE trực tiếp trong terminal
       const dlBtn = document.createElement('a');
       dlBtn.href = url;
       dlBtn.download = 'LocketGold.mobileconfig';
@@ -1175,7 +1093,6 @@ async function checkActivation() {
       dlBtn.innerHTML = '<i class="fa-brands fa-apple"></i> <span>TẢI FILE .mobileconfig (Mở Safari trên iPhone)</span>';
       terminal.appendChild(dlBtn);
 
-      // Tạo nút SAO CHÉP LINK TẢI trực tiếp trong terminal
       const copyBtnTerm = document.createElement('div');
       copyBtnTerm.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:8px 14px;background:rgba(255,160,51,0.15);border:1px solid #FFA033;border-radius:10px;cursor:pointer;font-weight:700;color:#FFA033;font-size:12px;';
       copyBtnTerm.innerHTML = '<i class="fa-solid fa-copy"></i> <span>SAO CHÉP LINK TẢI HỒ SƠ DNS</span>';
@@ -1185,11 +1102,8 @@ async function checkActivation() {
       terminal.appendChild(copyBtnTerm);
 
       terminal.scrollTop = terminal.scrollHeight;
-
-      // Tự động kích hoạt tải file
       dlBtn.click();
 
-      // Cập nhật nút tải chính ở guide-box
       const downloadBtn = document.getElementById('btn-download-dns');
       if (downloadBtn) {
         downloadBtn.onclick = () => {
@@ -1203,7 +1117,6 @@ async function checkActivation() {
         downloadBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>Tải Lại Hồ Sơ DNS (.mobileconfig)</span>';
       }
 
-      // Hiển thị phần Tải và Sao chép Link ở Bước 1
       const pendingDns = document.getElementById('dns-actions-pending');
       const readyDns = document.getElementById('dns-actions-ready');
       if (pendingDns) pendingDns.style.display = 'none';
@@ -1241,9 +1154,6 @@ async function checkActivation() {
   }
 }
 
-// ============================================
-// HÀM TẢI PROFILE DNS TRỰC TIẾP TỪ LOCKET CỤ CAM
-// ============================================
 async function downloadProfileDNS() {
   const btn = document.getElementById('btn-download-dns');
   const originalText = btn ? btn.innerHTML : '';
@@ -1288,9 +1198,6 @@ async function downloadProfileDNS() {
   }
 }
 
-// ============================================
-// HÀM SAO CHÉP LINK TẢI DNS PROFILE
-// ============================================
 function copyDNSDownloadLink() {
   const targetUid = currentUID || '';
   const directLink = targetUid
@@ -1370,11 +1277,8 @@ window.copyAndroidDot = copyAndroidDot;
 window.testRevokeGold = testRevokeGold;
 window.selectDnsMode = selectDnsMode;
 
-// ============================================
-// LỊCH SỬ GIAO DỊCH GẦN ĐÂY Ở BƯỚC 2 (PHÂN TRANG & TỰ ĐỘNG ĐẨY HÀNG)
-// ============================================
 let currentTxPage = 1;
-const TX_PAGE_SIZE = 5; // 5 đơn mỗi trang, khi đầy hàng sẽ tự động đẩy sang trang khác
+const TX_PAGE_SIZE = 5;
 let allRecentTransactions = [];
 
 function formatRelativeOrAbsoluteTime(timeInput) {
@@ -1422,42 +1326,38 @@ function jumpToTxPage() {
 }
 window.jumpToTxPage = jumpToTxPage;
 
-// Xác định chuẩn xác tên gói, màu sắc và giá từ giao dịch thực tế
 function resolvePlanFromTx(tx) {
   const plans = (typeof TO_CAM_CONFIG !== 'undefined' && TO_CAM_CONFIG.PLANS) ? TO_CAM_CONFIG.PLANS : {};
   const amt = Number(tx.amount || 0);
   const pCode = String(tx.plan || '').toLowerCase();
 
-  // 1. So khớp theo mã gói nếu có
   for (const [key, p] of Object.entries(plans)) {
     if (pCode === key.toLowerCase() || pCode === String(p.id).toLowerCase()) {
       return {
         name: p.name,
-        color: (key === 'lifetime' || p.price >= 95000) ? '#FFA033' : ((p.price === 0 || key === '5m') ? '#C084FC' : ((p.price >= 35000 && p.price <= 65000) ? '#10B981' : '#38BDF8')),
+        color: (key === 'lifetime' || p.price >= 50000) ? '#FFA033' : ((p.price === 0 || key === '5m') ? '#C084FC' : ((p.price >= 20000 && p.price <= 35000) ? '#10B981' : '#38BDF8')),
         formattedPrice: p.formattedPrice || (p.price.toLocaleString('vi-VN') + 'đ')
       };
     }
   }
 
-  // 2. So khớp chính xác theo giá tiền từ cấu hình Admin
   for (const [key, p] of Object.entries(plans)) {
     if (amt > 0 && p.price === amt) {
       return {
         name: p.name,
-        color: (key === 'lifetime' || p.price >= 95000) ? '#FFA033' : ((p.price === 0 || key === '5m') ? '#C084FC' : ((p.price >= 35000 && p.price <= 65000) ? '#10B981' : '#38BDF8')),
+        color: (key === 'lifetime' || p.price >= 50000) ? '#FFA033' : ((p.price === 0 || key === '5m') ? '#C084FC' : ((p.price >= 20000 && p.price <= 35000) ? '#10B981' : '#38BDF8')),
         formattedPrice: p.formattedPrice || (amt.toLocaleString('vi-VN') + 'đ')
       };
     }
   }
 
-  // 3. Phân loại chuẩn xác theo khoảng giá tiền giao dịch thực tế
   if (amt === 0) {
     return { name: 'Test 5 Phút', color: '#C084FC', formattedPrice: '0đ' };
-  } else if (amt <= 20000) {
+  } else if (amt <= 10000) {
     return { name: 'Gói 1 Ngày', color: '#38BDF8', formattedPrice: amt.toLocaleString('vi-VN') + 'đ' };
-  } else if (amt <= 65000) {
+  } else if (amt <= 35000) {
     return { name: 'Gói 6 Tháng', color: '#10B981', formattedPrice: amt.toLocaleString('vi-VN') + 'đ' };
-  } else if (amt <= 95000) {
+  } else if (amt <= 50000) {
     return { name: 'Gói 1 Năm', color: '#38BDF8', formattedPrice: amt.toLocaleString('vi-VN') + 'đ' };
   } else {
     return { name: 'Gói Vĩnh Viễn', color: '#FFA033', formattedPrice: amt.toLocaleString('vi-VN') + 'đ' };
@@ -1496,7 +1396,6 @@ function renderRecentTxPage() {
     const formattedAmount = (tx.amount !== undefined && tx.amount !== null) ? Number(tx.amount).toLocaleString('vi-VN') + 'đ' : planInfo.formattedPrice;
     const timeStr = formatRelativeOrAbsoluteTime(tx.time);
 
-    // Che 2 ký tự giữa của username để bảo mật thông tin khách hàng thật
     const u = (tx.username || 'khach_hang').toLowerCase();
     let masked = u;
     if (u.length <= 3) {
@@ -1546,7 +1445,6 @@ function renderRecentTxPage() {
     `;
   }).join('');
 
-  // Render thanh phân trang chuẩn với nút < Lùi, Trang X/Y, Tiến > và ô Nhảy đến trang
   if (paginationEl) {
     if (totalPages <= 1) {
       paginationEl.style.display = 'none';
@@ -1620,7 +1518,6 @@ async function loadRecentTransactions() {
       }
     } catch (e) { }
 
-    // Fallback sang Railway nếu serverList rỗng và BACKEND_URL là localhost
     if (serverList.length === 0 && (BACKEND_URL.includes('localhost') || BACKEND_URL.includes('127.0.0.1'))) {
       try {
         const fbRes = await fetch('https://lockettocam.up.railway.app/api/recent-transactions');
@@ -1639,26 +1536,25 @@ async function loadRecentTransactions() {
     } catch (e) { }
 
     const defaultSeedList = [
-      { username: 'phuogthaohihi', plan: 'MONTH6', amount: 39000, time: "2026-10-15 17:44:00", txId: 90174270, avatarUrl: KNOWN_AVATARS['phuogthaohihi'] },
-      { username: 'khongtam04', plan: 'TEST', amount: 9000, time: "2026-10-15 07:54:00", txId: 90006002, avatarUrl: KNOWN_AVATARS['khongtam04'] },
-      { username: 'ney_ihnn', plan: 'TEST', amount: 9000, time: "2026-10-14T11:02:00.000Z", txId: "89790277", avatarUrl: KNOWN_AVATARS['ney_ihnn'] },
-      { username: 'kienviet', plan: 'TEST', amount: 9000, time: "2026-10-14T10:39:58.000Z", txId: 89862435, avatarUrl: KNOWN_AVATARS['kienviet'] },
-      { username: 'hna.gnoud_l', plan: 'MONTH6', amount: 39000, time: "2026-10-14T08:46:05.000Z", txId: "cam_PnqkZk51svW7NPzpCnSLy0nCAoz2", avatarUrl: KNOWN_AVATARS['hna.gnoud_l'] },
-      { username: 'xtien287', plan: 'LIFETIME', amount: 119000, time: "2026-10-14T06:49:47.000Z", txId: "cam_2s6uO8UpjmhKvHLlbjUsYrFaXqu1", avatarUrl: KNOWN_AVATARS['xtien287'] },
-      { username: 'nth05', plan: 'TEST', amount: 9000, time: "2026-10-14T02:02:39.000Z", txId: "cam_zs4QAybLYGeCojbRg7ZYNeS1g9b2", avatarUrl: KNOWN_AVATARS['nth05'] },
-      { username: 'gnlg', plan: 'TEST', amount: 9000, time: "2026-10-14T00:24:34.000Z", txId: "cam_yuHUd1EGnVd6uBMlVfBnP9tvvv53", avatarUrl: KNOWN_AVATARS['gnlg'] },
-      { username: 'dwyhiu_23', plan: 'TEST', amount: 9000, time: "2026-10-13T23:42:48.000Z", txId: "cam_csOqOngrMXNauFZonP5lozhJDpG3", avatarUrl: KNOWN_AVATARS['dwyhiu_23'] },
-      { username: 'ljaj', plan: 'YEARLY', amount: 69000, time: "2026-10-13T20:30:21.000Z", txId: "cam_qJ76CYeThgaDnQYipUGPsC5XeVt2", avatarUrl: KNOWN_AVATARS['ljaj'] },
-      { username: 'mhhieuz', plan: 'LIFETIME', amount: 119000, time: "2026-10-13T13:55:35.000Z", txId: "cam_FuOKHoW1rxUvuGYB0bZ7xl3WckU2", avatarUrl: "https://ui-avatars.com/api/?name=mhhieuz&background=FFA033&color=fff&size=128&bold=true" },
-      { username: 'daothanh', plan: 'YEARLY', amount: 69000, time: "2026-10-12T13:57:26.000Z", txId: "cam_5p59vkOpQxWV8w1hItgiJh27Fyo1", avatarUrl: KNOWN_AVATARS['daothanh'] },
-      { username: 'yn.nt', plan: 'YEARLY', amount: 69000, time: "2026-10-12T13:46:00.000Z", txId: "cam_GrYho8R7FDPeEmQgy5aKMEYx9gl2", avatarUrl: KNOWN_AVATARS['yn.nt'] },
-      { username: 'trunhmoi', plan: 'YEARLY', amount: 69000, time: "2026-10-12T13:16:02.000Z", txId: "cam_eg66l51dTvhc7zREzqTVVKIvABh2", avatarUrl: KNOWN_AVATARS['trunhmoi'] },
-      { username: 'hi_embe', plan: 'MONTH6', amount: 39000, time: "2026-10-12T12:36:07.000Z", txId: "cam_zKit3JlPVhdXK3ppE2PDRflNjP32", avatarUrl: KNOWN_AVATARS['hi_embe'] },
-      { username: 'hieon0', plan: 'YEARLY', amount: 69000, time: "2026-10-12T11:37:18.000Z", txId: "cam_Vt6ceg2WlBcOGDrWMlMnPOJQuc93", avatarUrl: KNOWN_AVATARS['hieon0'] },
-      { username: 'mhhiep', plan: 'YEARLY', amount: 69000, time: "2026-10-12T10:53:46.000Z", txId: "cam_2c7dlQuxUQULKnrwGPcqsqLW0sK2", avatarUrl: KNOWN_AVATARS['mhhiep'] }
+      { username: 'phuogthaohihi', plan: 'MONTH6', amount: 25000, time: "2026-10-15 17:44:00", txId: 90174270, avatarUrl: KNOWN_AVATARS['phuogthaohihi'] },
+      { username: 'khongtam04', plan: 'TEST', amount: 2500, time: "2026-10-15 07:54:00", txId: 90006002, avatarUrl: KNOWN_AVATARS['khongtam04'] },
+      { username: 'ney_ihnn', plan: 'TEST', amount: 2500, time: "2026-10-14T11:02:00.000Z", txId: "89790277", avatarUrl: KNOWN_AVATARS['ney_ihnn'] },
+      { username: 'kienviet', plan: 'TEST', amount: 2500, time: "2026-10-14T10:39:58.000Z", txId: 89862435, avatarUrl: KNOWN_AVATARS['kienviet'] },
+      { username: 'hna.gnoud_l', plan: 'MONTH6', amount: 25000, time: "2026-10-14T08:46:05.000Z", txId: "cam_PnqkZk51svW7NPzpCnSLy0nCAoz2", avatarUrl: KNOWN_AVATARS['hna.gnoud_l'] },
+      { username: 'xtien287', plan: 'LIFETIME', amount: 60000, time: "2026-10-14T06:49:47.000Z", txId: "cam_2s6uO8UpjmhKvHLlbjUsYrFaXqu1", avatarUrl: KNOWN_AVATARS['xtien287'] },
+      { username: 'nth05', plan: 'TEST', amount: 2500, time: "2026-10-14T02:02:39.000Z", txId: "cam_zs4QAybLYGeCojbRg7ZYNeS1g9b2", avatarUrl: KNOWN_AVATARS['nth05'] },
+      { username: 'gnlg', plan: 'TEST', amount: 2500, time: "2026-10-14T00:24:34.000Z", txId: "cam_yuHUd1EGnVd6uBMlVfBnP9tvvv53", avatarUrl: KNOWN_AVATARS['gnlg'] },
+      { username: 'dwyhiu_23', plan: 'TEST', amount: 2500, time: "2026-10-13T23:42:48.000Z", txId: "cam_csOqOngrMXNauFZonP5lozhJDpG3", avatarUrl: KNOWN_AVATARS['dwyhiu_23'] },
+      { username: 'ljaj', plan: 'YEARLY', amount: 42500, time: "2026-10-13T20:30:21.000Z", txId: "cam_qJ76CYeThgaDnQYipUGPsC5XeVt2", avatarUrl: KNOWN_AVATARS['ljaj'] },
+      { username: 'mhhieuz', plan: 'LIFETIME', amount: 60000, time: "2026-10-13T13:55:35.000Z", txId: "cam_FuOKHoW1rxUvuGYB0bZ7xl3WckU2", avatarUrl: "https://ui-avatars.com/api/?name=mhhieuz&background=FFA033&color=fff&size=128&bold=true" },
+      { username: 'daothanh', plan: 'YEARLY', amount: 42500, time: "2026-10-12T13:57:26.000Z", txId: "cam_5p59vkOpQxWV8w1hItgiJh27Fyo1", avatarUrl: KNOWN_AVATARS['daothanh'] },
+      { username: 'yn.nt', plan: 'YEARLY', amount: 42500, time: "2026-10-12T13:46:00.000Z", txId: "cam_GrYho8R7FDPeEmQgy5aKMEYx9gl2", avatarUrl: KNOWN_AVATARS['yn.nt'] },
+      { username: 'trunhmoi', plan: 'YEARLY', amount: 42500, time: "2026-10-12T13:16:02.000Z", txId: "cam_eg66l51dTvhc7zREzqTVVKIvABh2", avatarUrl: KNOWN_AVATARS['trunhmoi'] },
+      { username: 'hi_embe', plan: 'MONTH6', amount: 25000, time: "2026-10-12T12:36:07.000Z", txId: "cam_zKit3JlPVhdXK3ppE2PDRflNjP32", avatarUrl: KNOWN_AVATARS['hi_embe'] },
+      { username: 'hieon0', plan: 'YEARLY', amount: 42500, time: "2026-10-12T11:37:18.000Z", txId: "cam_Vt6ceg2WlBcOGDrWMlMnPOJQuc93", avatarUrl: KNOWN_AVATARS['hieon0'] },
+      { username: 'mhhiep', plan: 'YEARLY', amount: 42500, time: "2026-10-12T10:53:46.000Z", txId: "cam_2c7dlQuxUQULKnrwGPcqsqLW0sK2", avatarUrl: KNOWN_AVATARS['mhhiep'] }
     ];
 
-    // Hợp nhất: localList, serverList, seed, và chuẩn hóa khử hoàn toàn trùng lặp theo normalize username
     const all = [...localList, ...serverList, ...defaultSeedList];
     const normMap = new Map();
 
@@ -1669,7 +1565,6 @@ async function loadRecentTransactions() {
         rawU = 'kienviet';
       }
       const normKey = rawU.replace(/[^a-z0-9]/gi, '');
-      // Bỏ qua tài khoản test demo
       if (!normKey || normKey.includes('testdemo') || normKey === 'testuser') return;
 
       const realAvatar = (item.avatarUrl && item.avatarUrl.includes('locketcamera.com'))
@@ -1687,13 +1582,9 @@ async function loadRecentTransactions() {
         normMap.set(normKey, parsedItem);
       } else {
         const prev = normMap.get(normKey);
-        // Ưu tiên username có chứa ký tự . hoặc _ (username chính xác trên Locket)
         const betterUser = (rawU.includes('.') || rawU.includes('_')) ? rawU : prev.username;
-        // Ưu tiên avatar thật từ cdn2.locketcamera.com
         const betterAvatar = (realAvatar && realAvatar.includes('locketcamera.com')) ? realAvatar : prev.avatarUrl;
-        // Ưu tiên txId thật của ngân hàng (không phải tx_ tự sinh)
         const betterTxId = (item.txId && !String(item.txId).startsWith('tx_')) ? item.txId : prev.txId;
-        // Giữ thời gian mới hơn
         const betterTime = (new Date(item.time || 0) > new Date(prev.time || 0)) ? item.time : prev.time;
         normMap.set(normKey, {
           ...prev,
@@ -1710,7 +1601,6 @@ async function loadRecentTransactions() {
     uniqueTxList.sort((a, b) => new Date(b.time || 0) - new Date(a.time || 0));
     allRecentTransactions = uniqueTxList;
 
-    // Lưu lại danh sách vào localStorage để luôn duy trì danh sách sạch không trùng
     try {
       localStorage.setItem('tocam_recent_transactions', JSON.stringify(uniqueTxList.slice(0, 60)));
     } catch (e) { }
@@ -1721,28 +1611,6 @@ async function loadRecentTransactions() {
   }
 }
 
-// Kiểm tra xem chuỗi có đại diện cho gói Test 9k không
-function isTestPlan(str) {
-  if (!str) return false;
-  const s = String(str).toLowerCase().trim();
-  return s.includes('test') || s.includes('9000') || s.includes('9k') || s.includes('5000') || s.includes('5k') || s.includes('dungthu');
-}
-
-// Kiểm tra xem chuỗi có đại diện cho gói 39k / 6 tháng không
-function is6MonthPlan(str) {
-  if (!str) return false;
-  const s = String(str).toLowerCase().trim();
-  return s.includes('39') || s.includes('6m') || s.includes('6thang') || s.includes('6month') || s.includes('phobien');
-}
-
-// Kiểm tra xem chuỗi có đại diện cho gói 69k / 1 năm không
-function isYearlyPlan(str) {
-  if (!str) return false;
-  const s = String(str).toLowerCase().trim();
-  return s.includes('69') || s.includes('year') || s.includes('1y') || s.includes('1nam') || s.includes('nam') || s.includes('tietkiem');
-}
-
-// Đọc query parameter ?plan= từ URL khi load trang theo đúng cấu hình gói động
 function checkUrlPlanParam() {
   const params = new URLSearchParams(window.location.search);
   const rawParam = params.get('plan') || params.get('package') || params.get('goi') || params.get('p') || localStorage.getItem('tocam_selected_plan') || '';
@@ -1790,14 +1658,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initFromConfig();
   checkUrlPlanParam();
   loadRecentTransactions();
-  // Tự động làm mới lịch sử mỗi 5 giây
   setInterval(loadRecentTransactions, 5000);
 
   const uInput = document.getElementById('username-input');
   if (uInput) {
     let usernameDebounceTimer = null;
 
-    // Tự động kiểm tra trực tiếp khi người dùng gõ (Debounce 500ms)
     uInput.addEventListener('input', () => {
       clearTimeout(usernameDebounceTimer);
       const raw = uInput.value.trim();
@@ -1818,7 +1684,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (preview) preview.style.display = 'none';
       } else {
         setUsernameError(false);
-        // Tự động kiểm tra với Cụ Cam sau khi người dùng dừng gõ 500ms
         usernameDebounceTimer = setTimeout(() => {
           if (uInput.value.trim()) {
             lookupUsername();
@@ -1827,7 +1692,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Khi người dùng click ra ngoài (blur): tự động làm sạch link hoặc @
     uInput.addEventListener('blur', () => {
       const raw = uInput.value.trim();
       if (raw) {
@@ -1841,7 +1705,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Tự động nhận diện khi dán cả link locket.cam/...
     uInput.addEventListener('paste', () => {
       setTimeout(() => {
         const cleaned = cleanLocketUsername(uInput.value);
@@ -1863,9 +1726,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// ============================================
-// TRA CỨU DNS & LỊCH SỬ GIAO DỊCH (LOOKUP MODAL)
-// ============================================
 let currentLookupData = null;
 
 function openLookupModal(prefillUser) {
@@ -1921,7 +1781,6 @@ async function submitUserLookup(e) {
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Đang tra cứu hệ thống...</span>';
   }
 
-  // Ẩn bảng kết quả cũ ngay lập tức để user lạ tuyệt đối không thấy bất kỳ thông tin nào
   if (resultBox) resultBox.style.display = 'none';
 
   try {
@@ -1988,19 +1847,16 @@ function renderLookupResult(user) {
   const pinBox = document.getElementById('lookup-set-pin-box');
   if (pinBox) pinBox.style.display = 'none';
 
-  // Phân loại gói 1:1 chuẩn xác
   const isLifetime = (user.currentPlan === 'LIFETIME' || user.expiresAt === 'Vĩnh Viễn' || (user.expiresAt && new Date(user.expiresAt).getFullYear() >= 2050));
   const isYearly = (user.currentPlan === 'YEARLY');
   const isMonth6 = (user.currentPlan === 'MONTH6' || user.currentPlan === '6MONTH');
   const isTest = (user.currentPlan === 'TEST');
 
-  // Đổi viền avatar tương ứng với gói đã mua
   if (avatarWrap) {
     const borderColor = isLifetime ? '#FFA033' : (isMonth6 ? '#10B981' : (isYearly ? '#38BDF8' : (isTest ? '#A855F7' : '#FFA033')));
     avatarWrap.style.border = `2.5px solid ${borderColor}`;
   }
 
-  // Cập nhật Ảnh đại diện (Avatar)
   const cleanLookupUser = (user.username || '').toLowerCase();
   const initialAvatarUrl = (user.avatarUrl && user.avatarUrl.includes('locketcamera.com'))
     ? user.avatarUrl
@@ -2022,7 +1878,6 @@ function renderLookupResult(user) {
     };
   }
 
-  // TÍCH HỢP ẢNH NHƯ Ở DƯỚI: Nếu avatar chưa phải là ảnh Locket CDN xịn, gọi thử uid/check để cập nhật ảnh thật ngay tức thì
   if (!user.avatarUrl || !user.avatarUrl.includes('locketcamera.com')) {
     fetch(`${BACKEND_URL}/api/locket/uid/check?username=${encodeURIComponent(user.username)}`)
       .then(res => res.json())
@@ -2071,7 +1926,6 @@ function renderLookupResult(user) {
     }
   }
 
-  // Hạn dùng
   if (expEl) {
     if (isLifetime) {
       expEl.innerText = 'Vĩnh Viễn (Bảo hành trọn đời)';
@@ -2083,44 +1937,41 @@ function renderLookupResult(user) {
     }
   }
 
-  // UID
   if (uidEl) {
     uidEl.innerText = user.uid ? `${user.uid.substring(0, 16)}...` : 'Chưa gán UID';
     uidEl.title = user.uid || '';
   }
 
-  // Link tải DNS
   if (dlBtn) {
     const downloadUrl = user.dnsDownloadUrl || `${BACKEND_URL}/api/locket/profile/download?username=${encodeURIComponent(user.username)}&uid=${encodeURIComponent(user.uid || '')}`;
     dlBtn.href = downloadUrl;
   }
 
-  // Lịch sử giao dịch
   if (tbody) {
     if (user.history && user.history.length > 0) {
       tbody.innerHTML = user.history.map(item => {
         const timeStr = item.time ? new Date(item.time).toLocaleString('vi-VN') : 'Gần đây';
         let planText = 'Gói 1 Năm';
         let planColor = '#38BDF8';
-        let amountText = '85.000đ';
+        let amountText = '42.500đ';
         if (item.plan === 'LIFETIME' || item.plan === 'lifetime') {
           planText = 'Gói Vĩnh Viễn';
           planColor = '#FFA033';
-          amountText = '120.000đ';
+          amountText = '60.000đ';
         } else if (item.plan === 'MONTH6' || item.plan === '6MONTH' || item.plan === 'month6') {
           planText = 'Gói 6 Tháng';
           planColor = '#10B981';
-          amountText = '50.000đ';
+          amountText = '25.000đ';
         } else if (item.plan === 'TEST' || item.plan === '1d') {
           planText = 'Gói 1 Ngày';
           planColor = '#C084FC';
-          amountText = '5.000đ';
+          amountText = '2.500đ';
         } else if (item.plan === '5m') {
           planText = 'Test 5 Phút';
           planColor = '#EC4899';
           amountText = '0đ';
         } else {
-          amountText = item.amount ? Number(item.amount).toLocaleString('vi-VN') + 'đ' : '85.000đ';
+          amountText = item.amount ? Number(item.amount).toLocaleString('vi-VN') + 'đ' : '42.500đ';
         }
         return `
           <tr>
@@ -2133,7 +1984,7 @@ function renderLookupResult(user) {
       }).join('');
     } else {
       const defaultPlanText = isLifetime ? 'Gói Vĩnh Viễn' : (user.currentPlan === 'TEST' || user.currentPlan === '1d' ? 'Gói 1 Ngày' : 'Gói 1 Năm');
-      const defaultAmount = isLifetime ? '120.000đ' : (user.currentPlan === 'TEST' || user.currentPlan === '1d' ? '5.000đ' : '85.000đ');
+      const defaultAmount = isLifetime ? '60.000đ' : (user.currentPlan === 'TEST' || user.currentPlan === '1d' ? '2.500đ' : '42.500đ');
       tbody.innerHTML = `
         <tr>
           <td style="color:#94A3B8;">Gần đây</td>
@@ -2169,7 +2020,6 @@ function copyLookupDotHost() {
   copyText(dotHost, `Đã sao chép DoT Host cho Android:\n${dotHost}\n\nVào Cài đặt > Kết nối > DNS Riêng tư (Private DNS) > Dán host này vào!`);
 }
 
-// Bật/tắt box chọn gói gia hạn
 function toggleRenewBox() {
   const box = document.getElementById('lookup-renew-box');
   const pinBox = document.getElementById('lookup-set-pin-box');
@@ -2188,12 +2038,10 @@ function toggleRenewBox() {
   }
 }
 
-// Bấm nút Gia Hạn: Mở menu chọn gói trực quan
 function renewFromLookup() {
   toggleRenewBox();
 }
 
-// Khách hàng bấm chọn một gói cụ thể (Test / 1 Năm / Vĩnh Viễn) để gia hạn
 function executeRenewPlan(planCode) {
   if (!currentLookupData) {
     alert('Vui lòng tra cứu tài khoản trước khi chọn gói gia hạn.');
@@ -2202,30 +2050,24 @@ function executeRenewPlan(planCode) {
   const username = currentLookupData.username;
   closeLookupModal();
 
-  // 1. Điền vào ô username ở Bước 1
   const uInput = document.getElementById('username-input');
   if (uInput) uInput.value = username;
   currentUsername = username;
 
-  // 2. Chọn đúng gói gia hạn mà khách đã bấm
   if (planCode === 'TEST' || planCode === '1d') {
-    selectPlan(null, 'Gói 1 Ngày', 5000, '5.000đ', '1d');
+    selectPlan(null, 'Gói 1 Ngày', 2500, '2.500đ', '1d');
   } else if (planCode === 'MONTH6' || planCode === '6MONTH' || planCode === 'month6') {
-    selectPlan(null, 'Gói 6 Tháng', 50000, '50.000đ', 'month6');
+    selectPlan(null, 'Gói 6 Tháng', 25000, '25.000đ', 'month6');
   } else if (planCode === 'YEARLY' || planCode === 'yearly') {
-    selectPlan(null, 'Gói 1 Năm', 85000, '85.000đ', 'yearly');
+    selectPlan(null, 'Gói 1 Năm', 42500, '42.500đ', 'yearly');
   } else {
-    selectPlan(null, 'Gói Vĩnh Viễn', 120000, '120.000đ', 'lifetime');
+    selectPlan(null, 'Gói Vĩnh Viễn', 60000, '60.000đ', 'lifetime');
   }
 
-  // 3. Đặt lại cờ thanh toán và reset session timestamp để bảo mật
   isPaymentVerified = false;
   paymentSessionStartTime = Date.now();
 
-  // 4. Cập nhật QR code và thông tin chuyển khoản chuẩn của gói vừa chọn
   updatePaymentInfo();
-
-  // 5. Chuyển sang Bước 2 để hiển thị mã QR và số tiền đúng của gói vừa chọn
   goToStep(2);
 }
 

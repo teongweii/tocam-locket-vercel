@@ -212,10 +212,10 @@
       </a>
 
       <div class="nav-actions">
-        <a href="https://www.facebook.com/messages/t/nguyendzok" target="_blank" class="btn-nav-chip chip-fb cfg-fb-link"
-          title="Facebook Hỗ Trợ 24/7">
-          <i class="fa-brands fa-facebook-messenger"></i>
-          <span>Facebook CSKH</span>
+        <a href="https://t.me/park_song_nak" target="_blank" rel="noopener noreferrer" class="btn-nav-chip chip-fb cfg-fb-link"
+          title="Telegram Hỗ Trợ 24/7">
+          <i class="fa-brands fa-telegram"></i>
+          <span class="cfg-fb-name">Telegram CSKH</span>
         </a>
         <div class="status-pill">
           <span class="status-dot"></span>
@@ -253,7 +253,7 @@
       </div>
     </section>
 
-    <!-- ==================== BẢNG GIÁ 4 GÓI NỔI BẬT (5K, 50K, 85K & 120K) ==================== -->
+    <!-- ==================== BẢNG GIÁ 4 GÓI NỔI BẬT (2.5K, 25K, 42.5K & 60K) ==================== -->
     <section style="margin-bottom: 32px;">
       <div style="text-align: center; margin-bottom: 16px;">
         <span style="color:#FF7A00; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px;">⚡
@@ -266,7 +266,7 @@
         <i class="fa-solid fa-arrows-left-right"></i> Vuốt ngang để chọn gói
       </div>
 
-         <div class="plans-grid index-plans-grid" id="index-plans-grid">
+      <div class="plans-grid index-plans-grid" id="index-plans-grid">
         <!-- Gói 1 Ngày - 2.5k -->
         <div class="plan-card" id="index-plan-1d" onclick="selectIndexPlan(this, '1d')">
           <div class="plan-select-indicator"><i class="fa-solid fa-check"></i></div>
@@ -375,8 +375,6 @@
       </div>
     </section>
 
-
-
     <!-- ==================== VIP INTERACTIVE STUDIO LOCKET GOLD ==================== -->
     <section class="interactive-section">
       <div class="is-head">
@@ -416,7 +414,7 @@
               <!-- Flash chụp màn hình -->
               <div class="camera-flash" id="camera-flash"></div>
 
-              <!-- 1. Header Chế Độ Camera Thường & VIP (Ảnh 2) -->
+              <!-- 1. Header Chế Độ Camera Thường & VIP -->
               <div class="locket-real-header" id="locket-real-header">
                 <button type="button" class="locket-nav-btn" title="Thông báo mới">
                   <span class="badge-new">NEW</span>
@@ -435,7 +433,7 @@
                 </div>
               </div>
 
-              <!-- Header Chế Độ Gửi Ảnh (Ảnh 1) -->
+              <!-- Header Chế Độ Gửi Ảnh -->
               <div class="locket-send-header" id="locket-send-header" style="display: none;">
                 <div style="width: 32px;"></div>
                 <h4>Gửi đến...</h4>
@@ -445,7 +443,7 @@
                 </button>
               </div>
 
-              <!-- 2. Khung Ảnh Vuông Bo Góc Chuẩn Locket (Ảnh 1, 2 & 3) -->
+              <!-- 2. Khung Ảnh Vuông Bo Góc Chuẩn Locket -->
               <div class="locket-camera-box" id="locket-camera-box">
                 <!-- Nền Camera / Live Preview -->
                 <div class="box-media-bg" id="locket-bg-media"
@@ -453,7 +451,7 @@
                 </div>
                 <!-- Camera Live Stream từ Webcam thật của máy -->
                 <video class="box-media-video" id="locket-live-webcam" autoplay muted playsinline></video>
-                <!-- Video Player Preview (Đặc Quyền Locket Gold VIP / Sau khi quay xong) -->
+                <!-- Video Player Preview -->
                 <video class="box-media-video" id="locket-bg-video" autoplay loop muted playsinline></video>
 
                 <!-- Grid lines overlay -->
@@ -464,7 +462,7 @@
                   <div class="grid-line vertical v2"></div>
                 </div>
 
-                <!-- SVG Viền Tiến Trình Video Bo Quanh Khung Ảnh (Bắt đầu từ chính giữa mép trên) -->
+                <!-- SVG Viền Tiến Trình Video Bo Quanh Khung Ảnh -->
                 <svg class="box-progress-svg" viewBox="0 0 252 252">
                   <path class="box-rect-fill" id="box-rect-fill"
                     d="M 126 3 H 207 A 42 42 0 0 1 249 45 V 207 A 42 42 0 0 1 207 249 H 45 A 42 42 0 0 1 3 207 V 45 A 42 42 0 0 1 45 3 H 126 Z" />
@@ -484,7 +482,7 @@
                     title="Phóng to 2x/1x">1x</span>
                 </div>
 
-                <!-- Góc dưới trong khung Camera (Chỉ hiện ở bản VIP, Ảnh 1) -->
+                <!-- Góc dưới trong khung Camera (Chỉ hiện ở bản VIP) -->
                 <div class="box-corner-controls" id="box-corner-controls" style="display: none;">
                   <button type="button" class="box-icon-btn" id="btn-flash-corner" onclick="toggleMockupFlash()"
                     title="Bật/Tắt Flash">
@@ -506,28 +504,24 @@
                 </div>
               </div>
 
-              <!-- 3. Controls Dưới Khung Camera (Ảnh 2 & 3) -->
+              <!-- 3. Controls Dưới Khung Camera -->
               <div class="locket-camera-controls" id="locket-camera-controls">
                 <div class="locket-shutter-row">
-                  <!-- Mở Thư viện ảnh / video iOS chuẩn Locket -->
                   <button type="button" class="locket-side-btn" id="btn-gallery-trigger"
                     onclick="openGalleryPickerDrawer()" title="Thư viện ảnh & video">
                     <i class="fa-regular fa-images"></i>
                   </button>
 
-                  <!-- Nút Shutter tròn chuẩn Locket: Bấm Chụp • Nhấn Giữ để Quay Video -->
                   <button type="button" class="locket-real-shutter" id="shutter-btn"
                     title="Nhấn để Chụp Ảnh • Nhấn Giữ để Quay Video">
                     <span class="shutter-core" id="shutter-core"></span>
                   </button>
 
-                  <!-- Nút Lật camera -->
                   <button type="button" class="locket-side-btn" onclick="flipCameraEffect()" title="Lật camera">
                     <i class="fa-solid fa-arrows-rotate"></i>
                   </button>
                 </div>
 
-                <!-- Hàng Lịch Sử Bạn Bè -->
                 <div class="locket-history-pill-row">
                   <div class="history-pill" id="btn-history-pill" onclick="showHistoryDemo()"
                     title="Xem lịch sử khoảnh khắc">
@@ -539,7 +533,6 @@
                   </div>
                 </div>
 
-                <!-- Dock 3 Tabs ở đáy iPhone -->
                 <div class="locket-bottom-dock">
                   <button type="button" class="dock-tab" title="Lưới khoảnh khắc"><i
                       class="fa-solid fa-braille"></i></button>
@@ -552,14 +545,12 @@
                 </div>
               </div>
 
-              <!-- 4. Controls Màn Hình Gửi Đến (Ảnh 1 & 4) -->
+              <!-- 4. Controls Màn Hình Gửi Đến -->
               <div class="locket-send-controls" id="locket-send-controls" style="display: none;">
-                <!-- Dãy dấu chấm lướt ảnh & caption (Vuốt màn hình để đổi caption) -->
                 <div class="locket-dots-row" id="locket-dots-row" title="Vuốt ngang màn hình để đổi caption">
                   <span class="active"></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
 
-                <!-- Các nút tác vụ Gửi (✕, ✈, Aa✨) -->
                 <div class="send-actions-row">
                   <button type="button" class="btn-send-dismiss" id="btn-send-dismiss" onclick="cancelSendMode()"
                     title="Huỷ / Quay lại">
@@ -575,9 +566,7 @@
                   </button>
                 </div>
 
-                <!-- Dãy chọn bạn bè gửi ảnh -->
                 <div class="send-friends-row" id="send-friends-row">
-                  <!-- Tùy chọn Riêng Tư độc quyền VIP (Ảnh 4) -->
                   <div class="friend-item-chip" id="friend-private-chip" style="display: none;"
                     onclick="toggleFriendSelect(this)">
                     <div class="friend-avatar-circle private-circle"><i class="fa-solid fa-lock"></i></div>
@@ -608,9 +597,8 @@
                 </div>
               </div>
 
-              <!-- 5. Giao Diện Lướt Xem Bài Đăng Bạn Bè & Bài Của Mình (Feed/Timeline Mode) -->
+              <!-- 5. Giao Diện Lướt Xem Bài Đăng Bạn Bè & Bài Của Mình -->
               <div class="locket-feed-view" id="locket-feed-view" style="display: none;">
-                <!-- Feed Header: Loa • Mọi người ⌵ • Avatar -->
                 <div class="locket-feed-header">
                   <button type="button" class="locket-nav-btn feed-nav-btn" title="Thông báo">
                     <i class="fa-solid fa-bullhorn"></i>
@@ -626,7 +614,6 @@
                   </div>
                 </div>
 
-                <!-- Feed Main Card (Khung vuông bo góc chuẩn Locket) -->
                 <div class="feed-post-container" id="feed-post-container">
                   <div class="feed-media-box" id="feed-media-box">
                     <div class="feed-media-bg" id="feed-media-bg"
@@ -640,21 +627,17 @@
                       <i class="fa-solid fa-volume-xmark" id="feed-sound-icon"></i>
                     </button>
 
-                    <!-- Caption pill nằm trong đáy khung ảnh -->
                     <div class="box-caption-pill feed-caption-pill" id="feed-caption-pill">
                       <span id="feed-caption-text">cầu xin đi</span>
                     </div>
                   </div>
 
-                  <!-- Thông tin bài đăng: Đang gửi (khi upload) HOẶC Tên bạn bè + Thời gian (sau khi đăng) -->
                   <div class="feed-meta-row" id="feed-meta-row">
-                    <!-- Trạng thái 1: Đang gửi (Ảnh 2 của user) -->
                     <div class="feed-uploading-row" id="feed-uploading-row" style="display: none;">
                       <i class="fa-solid fa-circle-notch fa-spin"></i>
                       <span>Đang gửi...</span>
                     </div>
 
-                    <!-- Trạng thái 2: Tác giả & Thời gian (Ảnh 1 của user) -->
                     <div class="feed-author-row" id="feed-author-row">
                       <img class="feed-author-avatar" id="feed-author-avatar"
                         src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&auto=format&fit=crop&q=80"
@@ -664,15 +647,12 @@
                     </div>
                   </div>
 
-                  <!-- Hàng hoạt động / Phản hồi -->
                   <div class="feed-activity-row" id="feed-activity-row">
-                    <!-- Khi đang tải: Chưa có hoạt động nào (Ảnh 2) -->
                     <div class="feed-no-activity-pill" id="feed-no-activity-pill" style="display: none;">
                       <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 11px;"></i>
                       <span>Chưa có hoạt động nào!</span>
                     </div>
 
-                    <!-- Khi đã đăng xong: Thanh tin nhắn & Thả cảm xúc (Ảnh 1) -->
                     <div class="feed-reaction-bar" id="feed-reaction-bar">
                       <span class="reaction-placeholder">Tin nhắn...</span>
                       <div class="reaction-emojis">
@@ -685,7 +665,6 @@
                   </div>
                 </div>
 
-                <!-- Feed Bottom Dock (5 nút chuẩn Locket: Lưới • Lịch sử • Camera nút chụp viền hồng • Chat • Share) -->
                 <div class="locket-feed-dock" id="locket-feed-dock">
                   <button type="button" class="dock-tab" onclick="cycleFeedPost(-1)" title="Bài trước">
                     <i class="fa-solid fa-table-cells-large"></i>
@@ -693,7 +672,6 @@
                   <button type="button" class="dock-tab" onclick="cycleFeedPost(1)" title="Bài tiếp">
                     <i class="fa-regular fa-calendar-days"></i>
                   </button>
-                  <!-- Nút Camera giữa: Nhấn để quay lại chụp ảnh mới -->
                   <button type="button" class="feed-camera-btn" onclick="switchMockupView('camera'); if(!isWebcamActive) initLiveWebcam();"
                     title="Chụp ảnh mới">
                     <span class="feed-camera-inner"></span>
@@ -708,7 +686,6 @@
                   </button>
                 </div>
 
-                <!-- iOS Action Sheet: Lưu • Xóa • Chia sẻ (Khi bấm nút Share) -->
                 <div class="feed-action-sheet" id="feed-action-sheet" style="display: none;">
                   <div class="feed-sheet-overlay" onclick="closeFeedActionSheet()"></div>
                   <div class="feed-sheet-content">
@@ -735,21 +712,18 @@
                 </div>
               </div>
 
-              <!-- Thanh Home Bar iOS -->
               <div class="ios-home-bar"></div>
             </div>
 
-            <!-- Backdrop phủ khi mở ngăn kéo Bottom Sheet -->
             <div class="locket-sheet-backdrop" id="locket-sheet-backdrop" onclick="closeAllDrawers()"></div>
 
-            <!-- Drawer 1: Danh Sách Chú Thích Hot Trend VIP (Ảnh 5) -->
+            <!-- Drawer 1: Danh Sách Chú Thích Hot Trend VIP -->
             <div class="locket-sheet-drawer" id="vip-caption-drawer">
               <div class="sheet-handle" onclick="closeAllDrawers()"></div>
               <div class="caption-sheet-header">
                 <h4>Chú thích</h4>
               </div>
               <div class="caption-pills-list">
-                <!-- Group 1: General (Bản Thường Chuẩn Locket) -->
                 <div class="caption-group-title standard-title">General</div>
                 <div class="caption-group-pills standard-pills">
                   <button type="button" class="vip-cap-pill pill-dark aa-text-pill" id="btn-cap-aa"
@@ -784,13 +758,11 @@
                       4</span></button>
                 </div>
 
-                <!-- Phân tách Kho Caption Độc Quyền VIP -->
                 <div class="caption-vip-divider">
                   <i class="fa-solid fa-crown text-gold"></i>
                   <span>KHO CAPTION HOT TREND LOCKET GOLD VIP</span>
                 </div>
 
-                <!-- Group Hot Trend Locket VIP Mới (25 Caption Chuẩn Ảnh iPhone Thật) -->
                 <div class="caption-group-title">🔥 Trend Cực Hot (Locket VIP) <span class="group-vip-tag">VIP</span>
                 </div>
                 <div class="caption-group-pills">
@@ -850,7 +822,6 @@
                       ơi</span></button>
                 </div>
 
-                <!-- Group 2: Decorative (Ảnh 2) -->
                 <div class="caption-group-title">Decorative</div>
                 <div class="caption-group-pills">
                   <button type="button" class="vip-cap-pill pill-party"
@@ -865,7 +836,6 @@
                     onclick="applyQuickCaption('🥰 Miss you')"><span>🥰 Miss you</span></button>
                 </div>
 
-                <!-- Group 3: In Love 💘 (Ảnh 2 & 3) -->
                 <div class="caption-group-title">In Love 💘</div>
                 <div class="caption-group-pills">
                   <button type="button" class="vip-cap-pill pill-pout"
@@ -888,7 +858,6 @@
                       em</span></button>
                 </div>
 
-                <!-- Group 4: Gen Z Life 🩻 (Ảnh 3 & 4) -->
                 <div class="caption-group-title">Gen Z Life 🩻</div>
                 <div class="caption-group-pills">
                   <button type="button" class="vip-cap-pill pill-hero"
@@ -913,7 +882,6 @@
                     onclick="applyQuickCaption('🤡 Đi làm vì đam mê')"><span>🤡 Đi làm vì đam mê</span></button>
                 </div>
 
-                <!-- Group 5: Wordsmith 📖 (Ảnh 4 & 5) -->
                 <div class="caption-group-title">Wordsmith 📖</div>
                 <div class="caption-group-pills">
                   <button type="button" class="vip-cap-pill pill-pink"
@@ -949,11 +917,10 @@
               </div>
             </div>
 
-            <!-- Drawer 2: Tạo Diện Mạo & Hiệu Ứng VIP (Ảnh 2) -->
+            <!-- Drawer 2: Tạo Diện Mạo & Hiệu Ứng VIP -->
             <div class="locket-sheet-drawer" id="vip-effects-drawer">
               <div class="sheet-handle" onclick="closeAllDrawers()"></div>
               <div class="effects-scroll-area">
-                <!-- Goofy Section -->
                 <div class="effects-section">
                   <h5>Goofy</h5>
                   <div class="effects-row">
@@ -975,7 +942,6 @@
                     </div>
                   </div>
                 </div>
-                <!-- Looks Section -->
                 <div class="effects-section">
                   <h5>Looks</h5>
                   <div class="effects-row">
@@ -997,7 +963,6 @@
                     </div>
                   </div>
                 </div>
-                <!-- Celebrate Section -->
                 <div class="effects-section">
                   <h5>Celebrate</h5>
                   <div class="effects-row">
@@ -1019,7 +984,6 @@
                     </div>
                   </div>
                 </div>
-                <!-- Cute Section -->
                 <div class="effects-section">
                   <h5>Cute</h5>
                   <div class="effects-row">
@@ -1047,9 +1011,8 @@
               </button>
             </div>
 
-            <!-- Drawer 3: Tab Chọn Ảnh & Video iOS Chuẩn Locket (Theo ảnh mẫu người dùng) -->
+            <!-- Drawer 3: Tab Chọn Ảnh & Video iOS Chuẩn Locket -->
             <div class="locket-sheet-drawer ios-picker-drawer" id="locket-gallery-drawer">
-              <!-- Top bar với nút Hủy và Segmented Control Ảnh / Album -->
               <div class="ios-picker-header">
                 <button type="button" class="ios-picker-cancel-btn" onclick="closeAllDrawers()">Hủy</button>
                 <div class="ios-picker-segmented">
@@ -1061,22 +1024,18 @@
                 <div style="width: 36px;"></div>
               </div>
 
-              <!-- Thanh tìm kiếm kiểu iOS -->
               <div class="ios-picker-search-bar">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="text" placeholder="Ảnh, Người, Địa điểm..." readonly>
               </div>
 
-              <!-- Grid cuộn danh sách Media -->
               <div class="ios-picker-grid" id="ios-picker-grid">
-                <!-- Nút Tải Từ Máy (File picker) -->
                 <div class="ios-grid-item upload-box" onclick="triggerDeviceUpload()"
                   title="Tải ảnh hoặc video từ máy của bạn">
                   <i class="fa-solid fa-cloud-arrow-up"></i>
                   <span>Tải Từ Máy</span>
                 </div>
 
-                <!-- CÁC VIDEO VIP (Chỉ hiển thị khi ở bản VIP, bản Thường ẩn hoàn toàn) -->
                 <div class="ios-grid-item picker-vip-item" onclick="selectPickerVideo(0)" title="Video 1 (0:30)">
                   <img src="images/thumb-video-1.jpg" alt="Video VIP 1">
                   <span class="ios-video-duration">0:30</span>
@@ -1098,10 +1057,8 @@
                   <span class="ios-video-duration">1:15</span>
                 </div>
 
-                <!-- Vùng chứa các video/ảnh đã tải lên từ IndexedDB trong Drawer -->
                 <div id="picker-user-uploaded-items" style="display: contents;"></div>
 
-                <!-- CÁC ẢNH MẪU CAMERA ROLL (Hiện ở cả bản Thường và VIP) -->
                 <div class="ios-grid-item photo-item" onclick="selectPickerPhoto(0)" title="Cà Phê Chill">
                   <img
                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80"
@@ -1150,7 +1107,6 @@
 
         <!-- Cột phải: Control Center VIP Interactive Dashboard -->
         <div class="controls-column">
-          <!-- Widget 1: Công tắc VIP Gold vs Bản Thường -->
           <div class="interactive-card">
             <div class="ic-header">
               <div class="ic-icon gold-aura"><i class="fa-solid fa-crown"></i></div>
@@ -1169,7 +1125,6 @@
             </div>
           </div>
 
-          <!-- Widget: Kho Lưu Trữ Video VIP & Ảnh Thư Viện (Nơi Bỏ Video Của VIP) -->
           <div class="interactive-card" id="widget-card-media">
             <div class="ic-header">
               <div class="ic-icon cyan-aura"><i class="fa-solid fa-photo-film"></i></div>
@@ -1179,7 +1134,6 @@
               </div>
             </div>
 
-            <!-- Gợi ý thư mục lưu file video của người dùng (Chỉ hiện khi ở bản VIP) -->
             <div class="video-folder-box" id="video-folder-box">
               <div class="vfb-header">
                 <i class="fa-solid fa-folder-open"></i>
@@ -1188,7 +1142,6 @@
               <div class="vfb-path"><code>weblocket/videos/video-1.mp4</code> (Đã có sẵn video trong thư mục!)</div>
             </div>
 
-            <!-- Hàng Video VIP Trong Kho (Chỉ hiện khi ở bản VIP) -->
             <div class="section-micro-title text-gold" id="video-vip-title"
               style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
               <div>
@@ -1218,11 +1171,9 @@
                 <input type="file" id="user-media-upload-input" accept="image/*,video/*" style="display:none;"
                   onchange="handleUserMediaUpload(event)">
               </div>
-              <!-- Vùng chứa các video/ảnh đã tải lên được lưu trong IndexedDB -->
               <div id="user-uploaded-items-list" style="display: contents;"></div>
             </div>
 
-            <!-- Hàng Ảnh Thư Viện Camera Roll -->
             <div class="section-micro-title text-muted">
               <i class="fa-regular fa-image"></i> <span>Ảnh Thư Viện Camera Roll</span>
             </div>
@@ -1242,14 +1193,13 @@
               </div>
               <div class="photo-thumb-card photo-roll-card" id="thumb-photo-2" onclick="setMockupPhoto(2, this)"
                 title="Ảnh Bạn Thân">
-                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&auto=format&fit=crop&q=80"
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=240&auto=format&fit=crop&q=80"
                   alt="Bạn thân">
                 <span>Nhóm Bạn 👭</span>
               </div>
             </div>
           </div>
 
-          <!-- Nút CTA VIP -->
           <a href="gold.html" class="btn-card-action btn-card-gold" style="padding:15px; font-size:16px;">
             <i class="fa-solid fa-crown"></i>
             <span>Nâng Cấp Locket Gold Sở Hữu Toàn Bộ Đặc Quyền</span>
@@ -1305,9 +1255,9 @@
     <!-- Footer -->
     <footer class="footer-sec">
       <div class="footer-support-chips">
-        <a href="https://www.facebook.com/messages/t/nguyendzok" target="_blank" class="support-chip cfg-fb-link">
-          <i class="fa-brands fa-facebook-messenger" style="color:#0284C7;"></i>
-          <span>Facebook CSKH 24/7: <span class="cfg-fb-name">Hỗ Trợ Trực Tuyến</span></span>
+        <a href="https://t.me/park_song_nak" target="_blank" rel="noopener noreferrer" class="support-chip cfg-fb-link">
+          <i class="fa-brands fa-telegram" style="color:#38BDF8;"></i>
+          <span>Telegram CSKH 24/7: <span class="cfg-fb-name">Telegram CSKH 24/7</span></span>
         </a>
       </div>
       <p class="footer-copy">
@@ -1326,17 +1276,17 @@
   <div class="contact-modal-overlay" id="contact-modal" onclick="if(event.target === this) closeContactModal()">
     <div class="contact-modal-card">
       <div class="close-modal-btn" onclick="closeContactModal()"><i class="fa-solid fa-xmark"></i></div>
-      <h3 style="font-family:'Fredoka',sans-serif; color:#fff; font-size:20px; margin-bottom:6px;">Trung Tâm CSKH Facebook 24/7</h3>
+      <h3 style="font-family:'Fredoka',sans-serif; color:#fff; font-size:20px; margin-bottom:6px;">Trung Tâm CSKH Telegram 24/7</h3>
       <p style="color:#94A3B8; font-size:12.5px; margin-bottom:18px;">Bạn cần hỗ trợ nâng cấp hoặc giải đáp thắc mắc?
         Liên hệ ngay:</p>
 
-      <a href="https://www.facebook.com/messages/t/nguyendzok" target="_blank" class="contact-item-row cfg-fb-link">
+      <a href="https://t.me/park_song_nak" target="_blank" rel="noopener noreferrer" class="contact-item-row cfg-fb-link">
         <div class="contact-icon-badge" style="background:#0284c7; color:#fff;">
-          <i class="fa-brands fa-facebook-messenger"></i>
+          <i class="fa-brands fa-telegram"></i>
         </div>
         <div style="text-align:left;">
-          <div style="color:#fff;">Facebook Messenger CSKH</div>
-          <small style="color:#38bdf8;" class="cfg-fb-name">Hỗ trợ 24/7 trực tuyến</small>
+          <div style="color:#fff;">Telegram CSKH</div>
+          <small style="color:#38bdf8;" class="cfg-fb-name">Telegram CSKH 24/7</small>
         </div>
       </a>
     </div>

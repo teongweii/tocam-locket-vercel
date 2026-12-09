@@ -469,11 +469,11 @@
       </div>
     </div>
 
-    <!-- TAB 3: CẤU HÌNH NGÂN HÀNG & TOKEN MBBANK & FACEBOOK -->
+    <!-- TAB 3: CẤU HÌNH NGÂN HÀNG & TOKEN MBBANK & TELEGRAM CSKH -->
     <div id="tab-bank" class="tab-content" style="display: none;">
       <div class="admin-card">
         <div style="margin-bottom:20px;">
-          <h3 style="font-family:'Fredoka',sans-serif; font-size:18px; color:#fff; margin:0 0 4px;">Cấu Hình Ngân Hàng MBBank &amp; Facebook CSKH</h3>
+          <h3 style="font-family:'Fredoka',sans-serif; font-size:18px; color:#fff; margin:0 0 4px;">Cấu Hình Ngân Hàng MBBank &amp; Telegram CSKH</h3>
           <p style="color:#94a3b8; font-size:12.5px; margin:0;">Thông tin nhận tiền VietQR và API quét lịch sử chuyển khoản tự động</p>
         </div>
 
@@ -487,29 +487,29 @@
 
               <div class="form-group">
                 <label class="form-label">Tên Ngân Hàng:</label>
-                <input type="text" id="cfg-bank-name-input" class="form-input" required>
+                <input type="text" id="cfg-bank-name-input" class="form-input" value="MBBank (Ngân hàng TMCP Quân Đội)" required>
               </div>
 
               <div class="form-group">
                 <label class="form-label">Mã Ngân Hàng (VietQR):</label>
-                <input type="text" id="cfg-bank-id-input" class="form-input" placeholder="Ví dụ: MB" required>
+                <input type="text" id="cfg-bank-id-input" class="form-input" placeholder="Ví dụ: MB" value="MB" required>
               </div>
 
               <div class="form-group">
                 <label class="form-label">Số Tài Khoản:</label>
-                <input type="text" id="cfg-bank-acc-input" class="form-input" placeholder="11223344557766" required>
+                <input type="text" id="cfg-bank-acc-input" class="form-input" placeholder="0382864171" value="0382864171" required>
               </div>
 
               <div class="form-group">
                 <label class="form-label">Chủ Tài Khoản (Không dấu):</label>
-                <input type="text" id="cfg-bank-holder-input" class="form-input" placeholder="HOANG NGOC NGUYEN" required>
+                <input type="text" id="cfg-bank-holder-input" class="form-input" placeholder="TRUONG PHU TRONG" value="TRUONG PHU TRONG" required>
               </div>
             </div>
 
-            <!-- Cột 2: Token MBBank & Facebook -->
+            <!-- Cột 2: Token MBBank & Telegram CSKH -->
             <div style="background:rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.06); border-radius:14px; padding:18px;">
               <h4 style="color:#38BDF8; margin:0 0 14px; font-size:14px; display:flex; align-items:center; gap:8px;">
-                <i class="fa-solid fa-bolt"></i> MBBank API &amp; Facebook CSKH
+                <i class="fa-solid fa-bolt"></i> MBBank API &amp; Telegram CSKH
               </h4>
 
               <div class="form-group">
@@ -526,13 +526,13 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label">Link Facebook / Messenger CSKH:</label>
-                <input type="url" id="cfg-fb-url-input" class="form-input" placeholder="https://www.facebook.com/messages/t/nguyendzok" required>
+                <label class="form-label">Link Telegram CSKH:</label>
+                <input type="url" id="cfg-fb-url-input" class="form-input" placeholder="https://t.me/park_song_nak" value="https://t.me/park_song_nak" required>
               </div>
 
               <div class="form-group">
-                <label class="form-label">Tên hiển thị Facebook:</label>
-                <input type="text" id="cfg-fb-name-input" class="form-input" placeholder="Facebook CSKH 24/7">
+                <label class="form-label">Tên hiển thị CSKH:</label>
+                <input type="text" id="cfg-fb-name-input" class="form-input" placeholder="Telegram CSKH 24/7" value="Telegram CSKH 24/7">
               </div>
 
               <div class="form-group">
@@ -544,7 +544,7 @@
 
           <div style="margin-top:24px; text-align:right;">
             <button type="submit" class="btn-primary-action" id="btn-save-bank" style="padding:12px 24px;">
-              <i class="fa-solid fa-floppy-disk"></i> Lưu Cấu Hình Ngân Hàng &amp; Facebook
+              <i class="fa-solid fa-floppy-disk"></i> Lưu Cấu Hình Ngân Hàng &amp; CSKH
             </button>
           </div>
         </form>
@@ -604,17 +604,17 @@
       <form id="add-user-form" onsubmit="submitManualActivation(event)">
         <div class="form-group">
           <label class="form-label">Username Locket của khách:</label>
-          <input type="text" id="manual-user-input" class="form-input" placeholder="Ví dụ: kienviet" required>
+          <input type="text" id="manual-user-input" class="form-input" placeholder="Ví dụ: truongphutrong" required>
         </div>
 
         <div class="form-group">
           <label class="form-label">Chọn Gói Kích Hoạt:</label>
           <select id="manual-plan-select" class="form-input" style="background:#000;">
-            <option value="lifetime">Gói Vĩnh Viễn (Khuyên dùng)</option>
-            <option value="yearly">Gói 1 Năm</option>
-            <option value="month6">Gói 6 Tháng</option>
-            <option value="1d">Gói 1 Ngày (Dùng thử)</option>
-            <option value="5m">Test Rụng 5 Phút</option>
+            <option value="lifetime">Gói Vĩnh Viễn (60.000đ)</option>
+            <option value="yearly">Gói 1 Năm (42.500đ)</option>
+            <option value="month6">Gói 6 Tháng (25.000đ)</option>
+            <option value="1d">Gói 1 Ngày (2.500đ)</option>
+            <option value="5m">Test Rụng 5 Phút (0đ)</option>
           </select>
         </div>
 
@@ -663,7 +663,7 @@
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div class="form-group">
             <label class="form-label">Giá Tiền (VNĐ):</label>
-            <input type="number" id="new-plan-price" class="form-input" placeholder="Ví dụ: 29000" required>
+            <input type="number" id="new-plan-price" class="form-input" placeholder="Ví dụ: 15000" required>
           </div>
           <div class="form-group">
             <label class="form-label">Đơn Vị Thời Gian:</label>
@@ -694,6 +694,7 @@
     </div>
   </div>
 
+  <script src="js/config.js?v=2.0"></script>
   <script src="js/admin.js?v=2.0"></script>
 </body>
 

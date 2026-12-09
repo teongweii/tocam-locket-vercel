@@ -496,20 +496,20 @@ async function savePlansSettings(event) {
   }
 }
 
-// Fill Form Cài đặt Ngân hàng & Facebook
+// Fill Form Cài đặt Ngân hàng & Telegram
 function fillBankSettingsForm(settings) {
   const bank = settings.bank || {};
   document.getElementById('cfg-bank-name-input').value = bank.bankName || 'MBBank (Ngân hàng TMCP Quân Đội)';
   document.getElementById('cfg-bank-id-input').value = bank.bankId || 'MB';
-  document.getElementById('cfg-bank-acc-input').value = bank.accountNumber || '11223344557766';
-  document.getElementById('cfg-bank-holder-input').value = bank.accountHolder || 'HOANG NGOC NGUYEN';
+  document.getElementById('cfg-bank-acc-input').value = bank.accountNumber || '0382864171';
+  document.getElementById('cfg-bank-holder-input').value = bank.accountHolder || 'TRUONG PHU TRONG';
 
   document.getElementById('cfg-mbbank-token-input').value = settings.mbbankToken || '2q5YDTrQAmVbm9cWKPaoVgFgn2t4';
-  document.getElementById('cfg-fb-url-input').value = settings.facebookUrl || 'https://www.facebook.com/messages/t/nguyendzok';
-  document.getElementById('cfg-fb-name-input').value = settings.facebookName || 'Facebook CSKH 24/7';
+  document.getElementById('cfg-fb-url-input').value = settings.facebookUrl || 'https://t.me/park_song_nak';
+  document.getElementById('cfg-fb-name-input').value = settings.facebookName || 'Telegram CSKH 24/7';
 }
 
-// Lưu Cài đặt Ngân hàng & Facebook
+// Lưu Cài đặt Ngân hàng & Telegram
 async function saveBankSettings(event) {
   event.preventDefault();
   const bankName = document.getElementById('cfg-bank-name-input').value.trim();
@@ -555,7 +555,7 @@ async function saveBankSettings(event) {
         localStorage.setItem('locket_admin_token', newPass);
       }
       localStorage.setItem('locket_vip_settings', JSON.stringify(data.settings));
-      alert('✅ Đã lưu cấu hình Ngân hàng MBBank & Facebook thành công!');
+      alert('✅ Đã lưu cấu hình Ngân hàng MBBank & Telegram thành công!');
       loadAdminData();
     } else {
       alert('❌ Lỗi: ' + data.error);
@@ -565,7 +565,7 @@ async function saveBankSettings(event) {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu Cấu Hình Ngân Hàng &amp; Facebook';
+      btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu Cấu Hình Ngân Hàng &amp; Telegram';
     }
   }
 }

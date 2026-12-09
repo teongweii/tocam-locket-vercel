@@ -11,23 +11,23 @@ const TO_CAM_CONFIG = {
   BRAND_SLOGAN: "Cổng Nâng Cấp Locket Gold & DNS VIP Chống Rụng Tự Động",
   WEBSITE_URL: window.location.origin,
 
-  // --- THÔNG TIN THANH TOÁN (MBBANK - HOANG NGOC NGUYEN) ---
+  // --- THÔNG TIN THANH TOÁN (MBBANK - TRUONG PHU TRONG) ---
   BANK_ID: "MB",
   BANK_NAME: "MBBank (Ngân hàng TMCP Quân Đội)",
-  ACCOUNT_NUMBER: "11223344557766",
-  ACCOUNT_NUMBER_DISPLAY: "1122 3344 5577 66",
-  ACCOUNT_HOLDER: "HOANG NGOC NGUYEN",
+  ACCOUNT_NUMBER: "0382864171",
+  ACCOUNT_NUMBER_DISPLAY: "0382 864 171",
+  ACCOUNT_HOLDER: "TRUONG PHU TRONG",
   QR_IMAGE_PATH: "", // Dùng VietQR động tự tạo theo chuẩn Napas247
 
-  // --- THÔNG TIN LIÊN HỆ & CSKH (FACEBOOK HỖ TRỢ 24/7) ---
-  FACEBOOK_URL: "https://www.facebook.com/messages/t/nguyendzok",
-  FACEBOOK_NAME: "Facebook CSKH 24/7",
+  // --- THÔNG TIN LIÊN HỆ & CSKH (TELEGRAM HỖ TRỢ 24/7) ---
+  FACEBOOK_URL: "https://t.me/park_song_nak",
+  FACEBOOK_NAME: "Telegram CSKH 24/7",
 
   // --- THÔNG TIN DOH PROFILE (CÀI ĐẶT DNS BƯỚC 3) ---
   DOH_SERVER_URL: `${window.location.origin}/api/dns-query`,
   MOBILECONFIG_DOWNLOAD_URL: `${window.location.origin}/api/profile/download`,
 
-  // --- THÔNG TIN GÓI DỊCH VỤ ---
+  // --- THÔNG TIN GÓI DỊCH VỤ (ĐÃ GIẢM 50%) ---
   PLANS: {
     "5m": {
       id: "5m",
@@ -42,8 +42,8 @@ const TO_CAM_CONFIG = {
     "1d": {
       id: "1d",
       name: "Gói 1 Ngày",
-      price: 5000,
-      formattedPrice: "5.000đ",
+      price: 2500,
+      formattedPrice: "2.500đ",
       unit: "/1 ngày",
       badge: "DÙNG THỬ",
       active: true,
@@ -52,8 +52,8 @@ const TO_CAM_CONFIG = {
     "month6": {
       id: "month6",
       name: "Gói 6 Tháng",
-      price: 50000,
-      formattedPrice: "50.000đ",
+      price: 25000,
+      formattedPrice: "25.000đ",
       unit: "/6 tháng",
       badge: "PHỔ BIẾN",
       active: true,
@@ -62,8 +62,8 @@ const TO_CAM_CONFIG = {
     "yearly": {
       id: "yearly",
       name: "Gói 1 Năm",
-      price: 85000,
-      formattedPrice: "85.000đ",
+      price: 42500,
+      formattedPrice: "42.500đ",
       unit: "/năm",
       badge: "TIẾT KIỆM",
       active: true,
@@ -72,8 +72,8 @@ const TO_CAM_CONFIG = {
     "lifetime": {
       id: "lifetime",
       name: "Gói Vĩnh Viễn",
-      price: 120000,
-      formattedPrice: "120.000đ",
+      price: 60000,
+      formattedPrice: "60.000đ",
       unit: "/trọn đời",
       badge: "KHUYÊN DÙNG",
       active: true,
@@ -83,7 +83,7 @@ const TO_CAM_CONFIG = {
 };
 
 /**
- * Cập nhật toàn bộ link Facebook, Ngân hàng và giao diện DOM tức thì
+ * Cập nhật toàn bộ link Hỗ trợ, Ngân hàng và giao diện DOM tức thì
  */
 function applyGlobalSettings(settings) {
   if (!settings) return;
@@ -135,7 +135,6 @@ function renderDynamicPlans(plans) {
   // 1. Render trên trang chủ index.html
   const indexGrid = document.getElementById('index-plans-grid');
   if (indexGrid) {
-    // Chỉ render các gói không phải test 5 phút trên trang chủ (hoặc có giá > 0)
     const displayKeys = planKeys.filter(k => k !== '5m');
     indexGrid.innerHTML = displayKeys.map((key, idx) => {
       const p = plans[key];
